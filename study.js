@@ -66,7 +66,7 @@ window.lesson=(m,mid)=>{const e=X[m.id];if(!e)return mid;
 let hide=false,allC=false;
 // the commentary: each piece of Arabic beside its own English, with the imams' names picked out
 const NK={'Abu Hanifah':'A','Abu Yusuf':'Y','Muhammad':'M','Zufar':'Z',"al-Shafi'i":'S',"Al-Shafi'i":'S','Malik':'K'};
-const hl=s=>s.split(/(Abu Hanifah|Abu Yusuf|Muhammad|Zufar|[Aa]l-Shafi'i|Malik)/).map((x,i)=>i%2?`<b class="ims ${NK[x]}">${esc(x)}</b>`:esc(x)).join('').replace(/\s*\[Note: (.*?)\]/g,'<small class="nt">Note: $1</small>').replace(/[\u0600-\u06ff]+(?: [\u0600-\u06ff]+)*/g,m=>`<span lang="ar" class="la">${m}</span>`);
+const hl=s=>s.split(/(Abu Hanifah|Abu Yusuf|Muhammad|Zufar|[Aa]l-Shafi'i|Malik)/).map((x,i,L)=>i%2&&!/\b(ibn|bint|Banu|son of|daughter of) $/.test(L[i-1])&&!/^ (ibn|bint) /.test(L[i+1])?`<b class="ims ${NK[x]}">${esc(x)}</b>`:esc(x)).join('').replace(/\s*\[Note: (.*?)\]/g,'<small class="nt">Note: $1</small>').replace(/[\u0600-\u06ff]+(?: [\u0600-\u06ff]+)*/g,m=>`<span lang="ar" class="la">${m}</span>`);
 const isP=c=>Array.isArray(c),plain=c=>isP(c)?c.map(x=>x.join(' ')).join(' '):c||'';
 const sharh=c=>!isP(c)?`<p lang="ar" class="shr">${words(c).replace(/\n/g,'<br>')}</p>`:ar()?`<p lang="ar" class="shr">${words(c.map(x=>x[0]).join(' '))}</p>`:
  `<div class="sg">${c.map(x=>`<div><p lang="ar" class="shr">${words(x[0])}</p><div><p class="se"${hide?' hidden':''}>${hl(x[1])}</p>${hide?'<button class="btn rv2" data-x="one">Show the English</button>':''}</div></div>`).join('')}</div>`;

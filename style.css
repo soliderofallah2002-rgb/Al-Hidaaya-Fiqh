@@ -315,7 +315,7 @@ button.cta{border:0;cursor:pointer}.cta:disabled{opacity:.45;cursor:default}.bar
 .sn{flex:none;display:grid;place-items:center;width:32px;height:32px;border:2px solid var(--rule);border-radius:9px;font-weight:600;font-size:.95rem}.pk>div .all{color:var(--rub);font-weight:600}.pk>div .all .ic:first-child{width:26px;margin-inline:3px}
 
 /* Bright background */
-body{background:linear-gradient(165deg,#d6f6ff 0,#fff9d9 38%,#ffe9e0 70%,#ddfbe9 100%) fixed}#nav{background:none}
+body{background:linear-gradient(165deg,#d6f6ff 0,#fff9d9 38%,#ffe9e0 70%,#ddfbe9 100%) fixed}@media (min-width:1181px){#nav{background:none}}
 /* Home */
 .h3{padding:26px 22px 28px}.h3 h1{margin-bottom:16px}.h3 h1 [lang=ar]{font-size:clamp(1.8rem,5vw,3rem);line-height:1.4}
 .hs{display:flex;gap:10px;max-width:680px;margin:0 auto}.hs input{flex:1;min-width:0;min-height:52px;padding:8px 20px;border:2px solid var(--gold);border-radius:28px;background:#fff;color:#14241f;font-size:1.05rem}.hs .cta{margin:0}main>.hs{margin:18px 0}
@@ -384,3 +384,13 @@ main:focus-visible{outline:0}
 .nt{display:block;margin-top:7px;padding:5px 11px;border-radius:9px;background:#ffeaa6;color:#5b4300;font-size:.9rem;line-height:1.5}.la{font-size:1.15em;text-align:start;unicode-bidi:isolate}
 [dir=rtl] .se{direction:ltr;text-align:left}
 @media (max-width:760px){.sg{padding:2px 12px 10px}.sg>div{grid-template-columns:1fr;gap:8px}}
+
+/* The menu on phones and tablets: a solid panel, so nothing behind it shows through */
+.nh{display:none}
+@media (max-width:1180px){
+ #nav{background:#fffdf5!important;width:min(340px,88vw);border:0;box-shadow:0 0 44px #04140f99;padding:0 12px calc(30px + env(safe-area-inset-bottom,0px))!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ .nh{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1;margin:0 -12px 10px;padding:10px 10px 10px 20px;background:var(--deep);color:#fff;border-bottom:3px solid var(--gold)}[dir=rtl] .nh{padding:10px 20px 10px 10px}
+ .nh b{font-size:1.2rem;color:var(--gold)}.nh button{display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#ffffff24;color:#fff;cursor:pointer}.nh button svg{width:24px;height:24px;color:#fff!important;stroke-width:2.6}
+ .main4{display:block}#nav a{min-height:50px;font-size:1.06rem;color:var(--ink)}#nav h2{margin:16px 10px 6px;padding-top:12px;border-top:1px solid #eadfb8;font-size:.95rem}#nav .ab{margin-top:12px;border-top:1px solid #eadfb8;border-radius:0 0 10px 10px;padding-top:12px}
+ #nav a[aria-current]{color:#fff}
+}

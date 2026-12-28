@@ -55,7 +55,7 @@ function drawNav(cur){
  const h=location.hash.slice(1),w=cur==='text'||cur==='book'?'text':cur==='revise'||h.startsWith('t-')?'test':cur==='contents'||cur==='learn'||/^[cm]-/.test(h)?'learn':cur===''&&!h.startsWith('s-')?'home':'',at=x=>x===cur?' aria-current="page"':'';
  document.body.dataset.page=cur||'home';document.body.dataset.view=h[1]==='-'?h[0]:'';
  const tabs=TABS.map(x=>`<a class="ct" href="${x[1]}"${x[0]===w?' aria-current="page"':''}>${svg(x[2])}${one(x[3],x[4])}</a>`).join('');$('#tabs').innerHTML=tabs;
- nav.innerHTML=`<div class="main4">${tabs}</div><h2>${one('Chapters','الكتب')}</h2>`+PART[0][2].split(' ').map(chOf).map(c=>{const n=mains(c),d=done(n);return `<a href="#c-${c.id}"${at(c.id)}>${icon(c.id)}${one(c.en,c.ar)}<small>${d===n.length?'✓':d?`${d}/${n.length}`:n.length}</small></a>`}).join('')+
+ nav.innerHTML=`<div class="nh"><b>${ar()?'القائمة':'Menu'}</b><button data-shut aria-label="${ar()?'إغلاق القائمة':'Close the menu'}">${svg('M6 6l12 12M18 6L6 18')}</button></div><div class="main4">${tabs}</div><h2>${one('Chapters','الكتب')}</h2>`+PART[0][2].split(' ').map(chOf).map(c=>{const n=mains(c),d=done(n);return `<a href="#c-${c.id}"${at(c.id)}>${icon(c.id)}${one(c.en,c.ar)}<small>${d===n.length?'✓':d?`${d}/${n.length}`:n.length}</small></a>`}).join('')+
  `<a class="ab" href="#book"${at('book')}>${svg(BK)}${one('Read page by page','صفحات الكتاب')}</a><a href="#about"${at('about')}>${svg(INF)}${lab('about')}</a>`;
  const o=$('a:not(.ct)[aria-current]',nav);if(o&&nav.scrollHeight>nav.clientHeight)nav.scrollTop=Math.max(0,o.offsetTop-nav.clientHeight/2);
 }
@@ -220,9 +220,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.tab){tab=d.tab;route(true)}
  else if(d.fs){st.fs=Math.max(-2,Math.min(5,(st.fs||0)+ +d.fs));save();reader.style.setProperty('--fs',st.fs)}
  else if(d.bab)$('#bab'+d.bab).scrollIntoView({block:'start'});
- else if(b.id==='menu'){const o=nav.classList.toggle('open');$('#shade').hidden=!o;b.setAttribute('aria-expanded',o)}
+ else if('shut' in d){shut();$('#menu').focus()}
+ else if(b.id==='menu'){const o=nav.classList.toggle('open');$('#shade').hidden=!o;b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(o){nav.scrollTop=0;$('.nh button').focus({preventScroll:true})}}
 });
-const shut=()=>{nav.classList.remove('open');$('#shade').hidden=true;$('#menu').setAttribute('aria-expanded','false')};
+const shut=()=>{if(nav.classList.contains('open'))document.body.style.overflow='';nav.classList.remove('open');$('#shade').hidden=true;$('#menu').setAttribute('aria-expanded','false')};
 $('#shade').onclick=shut;
 document.addEventListener('keydown',e=>{
  if(/^[mx]$/.test(document.body.dataset.view)&&reader.hidden&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&/^Arrow(Left|Right)$/.test(e.key)&&!e.target.closest('input,select,textarea,#lex')&&!($('#lex')&&!$('#lex').hidden)){const f=$((e.key==='ArrowRight')!==ar()?'.foot .cta':'.foot .bk2');if(f)f.click()}
