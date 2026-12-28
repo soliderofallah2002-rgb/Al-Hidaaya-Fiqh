@@ -14,15 +14,10 @@ const n2=(n,s,p)=>`${n} ${n===1?s:p}`,qs=n=>ar()?`${n} ${n===1?'سؤال':n===2?
 const b=(k,l,main)=>`<button class="${main?'cta':'btn'} tq" data-q="${k}"${al()}>${l}</button>`;
 const ttl=ch=>ch==='weak'?['Your weak issues','مسائل تحتاج إلى مراجعة']:(c=>[c.en,c.ar])(CH.find(c=>c.id===ch));
 
-// the button on each chapter page, with what is left to revise there
-window.testBar=c=>{const L=ids(c),w=weak(L).length,g=good(L).length,r=R.c[c.id];
- return `<div class="tbar"><a class="cta" href="#t-${c.id}">${svg(TK)}${O('Test yourself','اختبر نفسك')}</a>${w||g?`<p>${r?O(`Last test: ${r[0]} of ${r[1]}`,`آخر اختبار: ${r[0]} من ${r[1]}`)+' ':''}<a href="#t-${c.id}">${w?O(`${w} to revise`,`للمراجعة: ${w}`):O(`${g} of ${L.length} known`,`المتقن: ${g} من ${L.length}`)}</a></p>`:''}</div>`};
-window.testLink=c=>`<a class="go" href="#t-${c.id}">${O('Test this chapter','اختبر نفسك في هذا الكتاب')}</a>`;
-
 const strip=L=>{const g=good(L).length,w=weak(L).length,n=L.length;return `<span class="strip" aria-hidden="true"><i class="g" style="width:${g/n*100}%"></i><i class="w" style="width:${w/n*100}%"></i></span>`};
 const tally=L=>{const g=good(L).length,w=weak(L).length,u=L.length-g-w;return ar()?[g&&`المتقن ${g}`,w&&`للمراجعة ${w}`,u&&`لم يُختبر ${u}`].filter(Boolean).join('، '):[g&&`${g} known`,w&&`${w} to revise`,u&&`${u} not tested`].filter(Boolean).join(', ')};
 const sections=c=>`<div class="recs">${c.babs.map(x=>{const L=babIds(x);return `<div><b>${tw(x.en,x.ar)}</b>${strip(L)}<small${al()}>${tally(L)}</small></div>`}).join('')}</div>`;
-const list=L=>`<ul class="wk">${L.map(i=>`<li><a href="#m-${i}">${tw(M[i].en,M[i].ar)}</a></li>`).join('')}</ul>`;
+const list=L=>`<ul class="wk">${L.map(i=>`<li><a href="#e-${X[i].at}">${tw(M[i].en,M[i].ar)}</a></li>`).join('')}</ul>`;
 
 function begin(ch,L){
  // weak issues first, then those never tested, then the rest; asked in a mixed order
@@ -30,7 +25,7 @@ function begin(ch,L){
 }
 function setup(ch){
  const c=CH.find(x=>x.id===ch),L=ch==='weak'?allWeak():ids(c),w=weak(L),T=ttl(ch);
- main.innerHTML=banner(svg(TK),ch==='weak'?T[0]:'Test: '+T[0],ch==='weak'?T[1]:'اختبار: '+T[1])+(c?`<div class="bar"><a class="btn" href="#c-${ch}"${al()}>${ar()?'العودة إلى الكتاب':'Back to the chapter'}</a></div>`:`<div class="bar"><a class="btn" href="#revise"${al()}>${ar()?'مراجعتي':'My revision'}</a></div>`)+
+ main.innerHTML=banner(svg(TK),ch==='weak'?T[0]:'Test: '+T[0],ch==='weak'?T[1]:'اختبار: '+T[1])+(c?`<div class="bar"><a class="btn" href="#text-${ch}"${al()}>${ar()?'العودة إلى الكتاب':'Back to the chapter'}</a></div>`:`<div class="bar"><a class="btn" href="#revise"${al()}>${ar()?'مراجعتي':'My revision'}</a></div>`)+
  (L.length?`<div class="tcard"><p${al()}>${ar()?'إذا اختلف الأئمة فاختر لكل إمام قوله، وإلا فاختر الجواب الصحيح. وبعد كل سؤال ترى الجواب مع دليله.':'Where the imams differ, match each imam to his view. Otherwise, pick the right answer. After each question you see the answer with its daleel.'}</p><div class="bar">${
   L.length>QUICK?b('quick',O(`Quick test: ${qs(QUICK)}`,`اختبار سريع: ${qs(QUICK)}`),1)+b('all',O(`${ch==='weak'?'All of them':'Whole chapter'}: ${qs(L.length)}`,`${ch==='weak'?'جميعها':'الكتاب كله'}: ${qs(L.length)}`)):b('all',O(`Start: ${qs(L.length)}`,`ابدأ: ${qs(L.length)}`),1)}${c&&w.length&&w.length<L.length?b('weak',O(`Only my weak issues: ${w.length}`,`ما أخطأت فيه فقط: ${w.length}`)):''}</div></div>`:`<p class="note"${al()}>${ar()?'لا توجد مسائل للمراجعة الآن.':'You have nothing to revise at the moment.'}</p>`)+
  (c?`<h2>${tw('Your record in this chapter','سجلك في هذا الكتاب')}</h2>${sections(c)}`+(w.length?`<h2>${tw('Issues to revise','مسائل للمراجعة')}</h2>${list(w)}`:''):'');
@@ -80,7 +75,7 @@ function results(){
  const L=S.L.filter(i=>S.a[i]),r=L.filter(i=>S.a[i].ok).length,miss=L.filter(i=>!S.a[i].ok),T=ttl(S.ch),c=CH.find(x=>x.id===S.ch),p=r/L.length,im={};
  for(const i of L)for(const k in S.a[i].res||{}){im[k]=im[k]||[0,0];im[k][1]++;if(S.a[i].res[k])im[k][0]++}
  const say=p===1?['Every answer was right.','جميع إجاباتك صحيحة.']:p>=.7?['A good result. Go over the ones you missed.','نتيجة جيدة. راجع ما أخطأت فيه.']:['Read the issues below, then test yourself on them again.','اقرأ المسائل أدناه ثم أعد الاختبار فيها.'];
- main.innerHTML=banner(svg(TK),'Your result: '+T[0],'نتيجتك: '+T[1])+`<div class="tcard res"><p class="big"${al()}>${ar()?`${r} من ${L.length}`:`${r} of ${L.length}`}</p><p>${O(...say)}</p><div class="bar">${miss.length?b('miss',O(`Test the ${miss.length===1?'one':miss.length} I missed`,`أعد ما أخطأت فيه: ${miss.length}`),1):''}${b('again',O('New test','اختبار جديد'),!miss.length)}<a class="btn" href="${c?'#c-'+c.id:'#revise'}"${al()}>${c?O('Back to the chapter','العودة إلى الكتاب'):O('My revision','مراجعتي')}</a></div></div>`+
+ main.innerHTML=banner(svg(TK),'Your result: '+T[0],'نتيجتك: '+T[1])+`<div class="tcard res"><p class="big"${al()}>${ar()?`${r} من ${L.length}`:`${r} of ${L.length}`}</p><p>${O(...say)}</p><div class="bar">${miss.length?b('miss',O(`Test the ${miss.length===1?'one':miss.length} I missed`,`أعد ما أخطأت فيه: ${miss.length}`),1):''}${b('again',O('New test','اختبار جديد'),!miss.length)}<a class="btn" href="${c?'#text-'+c.id:'#revise'}"${al()}>${c?O('Back to the chapter','العودة إلى الكتاب'):O('My revision','مراجعتي')}</a></div></div>`+
  (miss.length?`<h2>${tw('Issues to revise','مسائل للمراجعة')}</h2>${list(miss)}`:'')+
  (Object.keys(im).length?`<h2>${tw('How well you know each imam’s views','معرفتك بأقوال كل إمام')}</h2><div class="recs">${Object.keys(IM).filter(k=>im[k]).map(k=>`<div><b><span class="who ${k}">${O(IM[k][0],IM[k][1])}</span></b><span class="strip" aria-hidden="true"><i class="g" style="width:${im[k][0]/im[k][1]*100}%"></i><i class="w" style="width:${100-im[k][0]/im[k][1]*100}%"></i></span><small${al()}>${ar()?`${im[k][0]} من ${im[k][1]}`:`${im[k][0]} of ${im[k][1]} right`}</small></div>`).join('')}</div>`:'')+
  (c?`<h2>${tw('Your record in this chapter','سجلك في هذا الكتاب')}</h2>${sections(c)}`:'');

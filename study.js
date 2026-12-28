@@ -80,16 +80,16 @@ const form=v=>`<form class="hs" id="hs" role="search"><input type="search" name=
 const onSearch=()=>{$('#hs').onsubmit=e=>{e.preventDefault();const q=new FormData(e.target).get('q').trim();if(q.length>1){const h='#s-'+encodeURIComponent(q);location.hash===h?route():location.hash=h}}};
 const TXT='M5 4h14v16H5zM9 9h6M9 13h6',PICI='M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01',TK='M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h10';
 window.homePage=()=>{
- drawNav('');const q=RD.at&&M[RD.at],x=last();
+ drawNav('');const x=last();
  const T=(h,k,i,a,b,z)=>`<a class="tile ${k}" href="${h}"><span class="ti">${svg(i)}</span><b>${one(a,b)}</b><span>${z}</span></a>`;
  main.innerHTML=`<div class="hero h3"><h1><span lang="ar">موسوعة الفقه الحنفي</span>${ar()?'':'<span>Study and revise al-Hidayah: Prayer, Zakah and Sales</span>'}</h1>${form()}</div>
  <h2>${tw('What do you want to do?','ماذا تريد أن تفعل؟')}</h2><div class="tiles">${
-  T('#text','t1',TXT,'Study the text','ادرس النص',one('The ibarah line by line, with translation and commentary','العبارة سطرا سطرا مع الشرح'))+
-  T('#learn','t2',PICI,'Explained with pictures','المسائل مشروحة بالصور',one('Each question: matn, explanation and an example','لكل مسألة متنها وشرحها ومثالها'))+
+  T('#text','t1',TXT,'Study the text','ادرس النص',one('Every line with its translation and commentary. Press Explain for an example in pictures','كل سطر مع شرحه، واضغط «الشرح والمثال» لترى مثالا مصورا'))+
+  T('#marks','t2',BMI,'My bookmarks','المحفوظات',one(marksN()?`${marksN()} saved`:'The lines you save, all in one place',marksN()?`عددها ${marksN()}`:'ما تحفظه من الأسطر في مكان واحد'))+
   T('#revise','t3',TK,'Test yourself','اختبر نفسك',one('Questions on each chapter, and what to revise','أسئلة على كل كتاب وما يحتاج إلى مراجعة'))+
   T('#book','t4',BK,'Read the book','اقرأ الكتاب',one('The Arabic pages, one after another','صفحات الكتاب متتابعة'))}</div>
- ${q||x||marksN()?`<h2>${tw('Carry on','تابع')}</h2><div class="cons">${carry(x)}${q?`<a class="con" href="#m-${q.id}"><small>${one('Explained with pictures','مسألة مشروحة')}</small><b>${one(q.en,q.ar)}</b>${svg(CHV,'ic fl')}</a>`:''}${marksCard()}</div>`:''}
- <h2>${tw('Go to a chapter','اختر كتابا')}</h2><div class="cc">${chs().map(c=>`<section><h3>${icon(c.id)}<span class="nm">${tw(c.en,c.ar)}</span></h3><a href="#text-${c.id}">${svg(TXT)}<span class="nm">${one('Text','النص')}</span>${pb(known(c.id),lines(c),'lines known')}</a><a href="#c-${c.id}">${svg(PICI)}<span class="nm">${one('Explained','مشروح')}</span>${bar(mains(c))}</a><a href="#t-${c.id}">${svg(TK)}<span class="nm">${one('Test','اختبار')}</span>${svg(CHV,'ic fl')}</a></section>`).join('')}</div>
+ ${x||marksN()?`<h2>${tw('Carry on','تابع')}</h2><div class="cons">${carry(x)}${marksCard()}</div>`:''}
+ <h2>${tw('Go to a chapter','اختر كتابا')}</h2><div class="cc">${chs().map(c=>`<section><h3>${icon(c.id)}<span class="nm">${tw(c.en,c.ar)}</span></h3><a href="#text-${c.id}">${svg(TXT)}<span class="nm">${one('Text','النص')}</span>${pb(known(c.id),lines(c),'lines known')}</a><a href="#t-${c.id}">${svg(TK)}<span class="nm">${one('Test','اختبار')}</span>${svg(CHV,'ic fl')}</a></section>`).join('')}</div>
  <div class="hero im"><div id="inst" hidden></div></div><p id="visits" hidden></p>`;
  onSearch();if(window.drawInst)drawInst();if(window.drawVisits)drawVisits();
 };
@@ -104,13 +104,13 @@ window.textPage=id=>{
 };
 window.sectionPage=async(cid,i,at,keep)=>{
  const c=chOf(cid),sc=c&&D.sec[cid][i];if(!sc)return textPage();drawNav('text');document.body.dataset.view='x';const h=location.hash;
- let S;try{S=await get(`text/${cid}.json`)}catch(e){main.innerHTML=`<p class="note">${t('fail')}</p>`;return}
+ let S,E;try{[S,E]=await Promise.all([get(`text/${cid}.json`),linesOf(cid)])}catch(e){main.innerHTML=`<p class="note">${t('fail')}</p>`;return}
  if(location.hash!==h)return;const s=S[i],Z=D.sec[cid];RD.k=RD.k||{};const was=spot((RD.tc||{})[cid]),stop=!keep&&!(at>=0)&&was&&was.i===i&&was.j>0?was:null;if(!keep){if(at>=0)place(`x-${cid}-${i}-${at}`);else if(stop)place(stop.h);else place(`x-${cid}-${i}-0`)}track(cid,i);
  const O=chs(),ci=O.indexOf(c),lnk=(x,n)=>`#x-${x.id}-${n}`,pv=i?lnk(c,i-1):ci?lnk(O[ci-1],D.sec[O[ci-1].id].length-1):'#text',nx=i+1<Z.length?lnk(c,i+1):ci+1<O.length?lnk(O[ci+1],0):'#text';
  main.innerHTML=cr(HO(),TX(),[one(c.en,c.ar),'#text-'+cid],[one(sc[0],sc[1])])+`<div class="ban"><span class="med">${icon(cid)}</span><div><h1>${tw(sc[0],sc[1])}</h1><p id="kn"></p></div></div>
  <div class="bar">${ar()?'':`<button class="btn" data-x="hide" aria-pressed="${hide}">${hide?'Show the translations':'Hide the translations and test myself'}</button>`}<button class="btn" data-x="all" aria-pressed="${allC}">${one(allC?'Close the commentary':'Open all the commentary',allC?'إغلاق الشرح':'فتح جميع الشرح')}</button></div>${stop?`<div class="cons">${carry(stop)}</div>`:''}<p class="hint">${one('Tap any Arabic word for its meaning in the dictionary.','اضغط على أي كلمة لترى معناها في المعجم.')}</p>`+
  (plain(s.p).replace(/[^\u0621-\u064a]/g,'').length>24?`<div class="un pre"><div>${sharh(s.p)}</div></div>`:'')+
- s.u.map((u,j)=>{const k=`${cid}-${i}-${j}`,ok=RD.k[k];return `<article class="un${ok?' ok':''}" id="u${j}"><span class="nb">${j+1}</span><div>${mt(u.m)}${ar()?'':`<p class="tr"${hide?' hidden':''}>${hl(u.t)}</p>${hide?'<button class="btn rv2" data-x="one">Show the translation</button>':''}`}${u.c?`<details class="sd"${allC||at===j?' open':''}><summary>${one(isP(u.c)?'Commentary (sharh) in Arabic and English':'Commentary (sharh)','الشرح')}</summary>${sharh(u.c)}</details>`:''}${(u.q||[]).map(q=>whyDet(M[q],1)).join('')}<div class="ua">${xpl(cid,i,j,u)}<button class="btn kn" data-k="${k}" aria-pressed="${!!ok}">${one(ok?'✓ I know this':'I know this',ok?'✓ حفظته':'حفظته')}</button>${bmBtn('x-'+k)}<a class="pgl" href="#p-${u.r.join('-')}">${ar()?'الهداية':'Page'} <bdi>${D.pg[u.r[0]].join('/')}</bdi></a></div></div></article>`}).join('')+
+ s.u.map((u,j)=>{const k=`${cid}-${i}-${j}`,ok=RD.k[k];return `<article class="un${ok?' ok':''}" id="u${j}"><span class="nb">${j+1}</span><div>${mt(u.m)}${ar()?'':`<p class="tr"${hide?' hidden':''}>${hl(u.t)}</p>${hide?'<button class="btn rv2" data-x="one">Show the translation</button>':''}`}${u.c?`<details class="sd"${allC||at===j?' open':''}><summary>${one(isP(u.c)?'Commentary (sharh) in Arabic and English':'Commentary (sharh)','الشرح')}</summary>${sharh(u.c)}</details>`:''}${(u.q||[]).map(q=>whyDet(M[q],1)).join('')}${E[`${i}-${j}`]&&E[`${i}-${j}`].d?`<details class="yd"><summary>${one('The imams who differ, and why','الأئمة المختلفون وسبب الخلاف')}</summary>${views(E[`${i}-${j}`].d)}</details>`:''}<div class="ua">${xpl(cid,i,j,u)}<button class="btn kn" data-k="${k}" aria-pressed="${!!ok}">${one(ok?'✓ I know this':'I know this',ok?'✓ حفظته':'حفظته')}</button>${bmBtn('x-'+k)}<a class="pgl" href="#p-${u.r.join('-')}">${ar()?'الهداية':'Page'} <bdi>${D.pg[u.r[0]].join('/')}</bdi></a></div></div></article>`}).join('')+
  (ar()?'':'<p class="note">The translations were written by an AI (Claude) and no scholar has checked them. A program split the text into lines, so a few start or end in the middle of a sentence.</p>')+
  `<div class="foot"><div><a class="btn bk2" href="${pv}">${svg(CHV,'ic fl rv')}${one('Back','السابق')}</a><span class="mid"><b>${i+1}/${Z.length}</b> <small>${one(c.en,c.ar)}</small></span><a class="cta" href="${nx}">${one('Next section','الباب التالي')}${svg(CHV,'ic fl')}</a></div></div>`;
  const cnt=()=>{$('#kn').innerHTML=one(`${known(cid,i)} of ${s.u.length} lines known`,`حفظت ${known(cid,i)} من ${s.u.length}`)};cnt();
@@ -123,7 +123,8 @@ window.sectionPage=async(cid,i,at,keep)=>{
 // bookmarks, and the exact line the reader stopped at. Both are kept in this browser only
 let BM={};try{const x=JSON.parse(localStorage.getItem('hfiqh-marks'));if(x&&typeof x==='object')BM=x}catch(e){}
 const BMI='M7 4h10v16l-5-4-5 4z',bmIn=on=>`${svg(BMI)}&nbsp; ${one(on?'Bookmarked':'Bookmark',on?'في المحفوظات':'احفظ الموضع')}`;
-window.marksN=()=>Object.keys(BM).length;
+window.marksN=()=>{for(const k in BM)if(k[0]==='m'){const e=X[k.slice(2)];if(e)BM['x-'+e.at]=BM[k];delete BM[k]}return Object.keys(BM).length};
+window.linesKnown=c=>[known(c.id),lines(c)];
 window.bmBtn=k=>`<button class="btn bm" data-bm="${k}" aria-pressed="${!!BM[k]}">${bmIn(BM[k])}</button>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bm]');if(!b)return;const k=b.dataset.bm;if(BM[k])delete BM[k];else BM[k]=Date.now();try{localStorage.setItem('hfiqh-marks',JSON.stringify(BM))}catch(z){}
  if(location.hash==='#marks')return marksPage(1);document.querySelectorAll('[data-bm]').forEach(x=>{if(x.dataset.bm===k){x.setAttribute('aria-pressed',!!BM[k]);x.innerHTML=bmIn(BM[k])}});document.querySelectorAll('.mkn').forEach(x=>x.textContent=marksN()||'')});
@@ -137,22 +138,23 @@ const marksCard=()=>marksN()?`<a class="con" href="#marks"><small>${one('Saved b
 let trk=null;
 const track=(cid,i)=>{if(trk)removeEventListener('scroll',trk);let w=0;trk=()=>{if(w)return;w=setTimeout(()=>{w=0;const h=location.hash;if(h!==`#x-${cid}-${i}`&&!h.startsWith(`#x-${cid}-${i}-`))return;const L=[...document.querySelectorAll('.un[id]')];let j=0;L.forEach((a,n)=>{if(a.getBoundingClientRect().top<innerHeight*.45)j=n});if(innerHeight+scrollY>=document.documentElement.scrollHeight-6)j=L.length-1;place(`x-${cid}-${i}-${j}`)},250)};addEventListener('scroll',trk,{passive:true})};
 window.marksPage=async keep=>{
- drawNav('marks');const y=scrollY,K=Object.keys(BM).sort((a,b)=>BM[b]-BM[a]),top=cr(HO(),[one('My bookmarks','المحفوظات')])+banner(svg(BMI),'My bookmarks','المحفوظات',one('The lines and questions you saved. They are kept in this browser only.','ما حفظته من الأسطر والمسائل. تبقى في هذا المتصفح فقط.'));
- if(!K.length){main.innerHTML=top+`<p class="note">${one('Nothing saved yet. Press “Bookmark” on any line of the text, or on any explained question, and it will be listed here.','لا شيء بعد. اضغط «احفظ الموضع» عند أي سطر أو مسألة.')}</p><p><a class="btn" href="#text">${svg(TXT)}&nbsp; ${one('Go to the text','إلى النص')}</a></p>`;return}
- const need=[...new Set(K.filter(k=>k[0]!=='m').map(k=>k.split('-')[1]))].filter(chOf),A={};
+ drawNav('marks');const y=scrollY,K=(marksN(),Object.keys(BM)).sort((a,b)=>BM[b]-BM[a]),top=cr(HO(),[one('My bookmarks','المحفوظات')])+banner(svg(BMI),'My bookmarks','المحفوظات',one('The lines you saved. They are kept in this browser only.','ما حفظته من الأسطر. تبقى في هذا المتصفح فقط.'));
+ if(!K.length){main.innerHTML=top+`<p class="note">${one('Nothing saved yet. Press “Bookmark” on any line of the text and it will be listed here.','لا شيء بعد. اضغط «احفظ الموضع» عند أي سطر.')}</p><p><a class="btn" href="#text">${svg(TXT)}&nbsp; ${one('Go to the text','إلى النص')}</a></p>`;return}
+ const need=[...new Set(K.map(k=>k.split('-')[1]))].filter(chOf),A={};
  try{await Promise.all(need.map(async c=>{A[c]=await get(`text/${c}.json`)}))}catch(e){main.innerHTML=top+`<p class="note">${t('fail')}</p>`;return}
  if(location.hash!=='#marks')return;
  main.innerHTML=top+`<ul class="fr mk">${K.map(k=>{const a=k.split('-');let h;
-  if(a[0]==='m'){const m=M[a[1]];if(!m)return '';h=`<a href="#m-${m.id}"><small>${one('Explained question','مسألة مشروحة')}: ${one(chOf(m.ch).en,chOf(m.ch).ar)}</small>${tw(m.en,m.ar)}</a>`}
-  else{const p=spot('x-'+k.slice(2)),u=p&&A[a[1]]&&A[a[1]][p.i].u[p.j];if(!u)return '';h=`<a href="#x-${k.slice(2)}"><small>${spotName(p)}</small><span lang="ar">${esc(u.m)}</span>${ar()?'':`<span>${hl(u.t)}</span>`}</a>`}
+  {const p=spot('x-'+k.slice(2)),u=p&&A[a[1]]&&A[a[1]][p.i].u[p.j];if(!u)return '';h=`<a href="#x-${k.slice(2)}"><small>${spotName(p)}</small><span lang="ar">${esc(u.m)}</span>${ar()?'':`<span>${hl(u.t)}</span>`}</a>`}
   return `<li>${h}<button class="btn" data-bm="${k}">${one('Remove','حذف')}</button></li>`}).join('')}</ul>`;
  if(keep)scrollTo(0,y);
 };
 // one line of the text explained: the matn, an explanation, an example in pictures, and who differs
 const XL=['zak'];
-const xpl=(c,i,j,u)=>XL.includes(c)?`<a class="btn ex" href="#e-${c}-${i}-${j}">${svg(PICI)}&nbsp; ${one('Explain','الشرح والمثال')}</a>`:(u.q||[]).map(q=>`<a class="btn ex" href="#m-${q}">${svg(PICI)}&nbsp; ${one('Explain','الشرح والمثال')}</a>`).join('');
+const xpl=(c,i,j,u)=>XL.includes(c)||u.q?`<a class="btn ex" href="#e-${c}-${i}-${j}">${svg(PICI)}&nbsp; ${one('Explain','الشرح والمثال')}</a>`:'';
+// the explanations written for single lines, where there are any
+const linesOf=c=>XL.includes(c)?get(`lines/${c}.json`):Promise.resolve({});
 const pics=L=>`<ol class="sy" style="--n:${L.length}">${L.map(x=>`<li>${pic(x[0])}<span>${esc(x[1])}</span></li>`).join('')}</ol>`;
-const views=L=>`<div class="yb"><div class="yp"><div class="yc">${L.map(v=>`<section><h5 style="${whoC(v[0])}">${tw(whoN(v[0],0),whoN(v[0],1))}</h5><div><p class="yv">${hl(v[1])}</p><p class="yw"><b>Why:</b> ${hl(v[2])}</p></div></section>`).join('')}</div></div></div>`;
+const views=L=>`<div class="yb"><div class="yp"><div class="yc">${L.filter(v=>{const h=[...v[0]].filter(x=>IM[x]);return !h.length||h.some(x=>st.on.includes(x))}).map(v=>`<section><h5 style="${whoC(v[0])}">${tw(whoN(v[0],0),whoN(v[0],1))}</h5><div><p class="yv">${hl(v[1])}</p><p class="yw"><b>Why:</b> ${hl(v[2])}</p></div></section>`).join('')||`<p class="note">${t('pick')}</p>`}</div></div></div>`;
 // the key words of a line, from the short meanings in terms.json
 const NOKW=new Set('إذا إذ في على من عن إلى أو أم ما لم لا هو هي ثم كان كانت يكون تكون قد كل ذلك هذا هذه غير قال وقال قالا إلا بعد قبل عند أن إن فإن وإن ولو لو الله رحمه رحمهما تعالى أبي أبو حنيفة يوسف محمد ومحمد'.split(' '));
 const keyw=async m=>{let T;try{T=await get('terms.json')}catch(e){return ''}const O=[];
@@ -161,16 +163,16 @@ const keyw=async m=>{let T;try{T=await get('terms.json')}catch(e){return ''}cons
  return O.length?`<h4>Key words</h4><ul class="kw">${O.slice(0,9).map(x=>`<li><b lang="ar">${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ul>`:''};
 window.linePage=async(cid,i,j)=>{
  const c=chOf(cid),sc=c&&D.sec[cid][i];if(!sc)return textPage();drawNav('text');document.body.dataset.view='x';const h=location.hash;
- let S,E,K;try{[S,E]=await Promise.all([get(`text/${cid}.json`),XL.includes(cid)?get(`lines/${cid}.json`):{}]);K=S[i].u[j]&&!ar()?await keyw(S[i].u[j].m):''}catch(e){main.innerHTML=`<p class="note">${t('fail')}</p>`;return}
+ let S,E,K;try{[S,E]=await Promise.all([get(`text/${cid}.json`),linesOf(cid)]);K=S[i].u[j]&&!ar()?await keyw(S[i].u[j].m):''}catch(e){main.innerHTML=`<p class="note">${t('fail')}</p>`;return}
  if(location.hash!==h)return;const u=S[i].u[j],e=E[`${i}-${j}`];if(!u||!e&&!u.q)return sectionPage(cid,i,-1);
- const all=S.flatMap((s,a)=>s.u.map((x,b)=>[a,b])),n=all.findIndex(x=>x[0]===i&&x[1]===j),to=x=>x?`#e-${cid}-${x[0]}-${x[1]}`:'#text-'+cid,back=`#x-${cid}-${i}-${j}`,k=`${cid}-${i}-${j}`;RD.k=RD.k||{};place(`e-${k}`);
+ const all=S.flatMap((s,a)=>s.u.map((x,b)=>x.q||E[`${a}-${b}`]?[a,b]:0)).filter(Boolean),n=all.findIndex(x=>x[0]===i&&x[1]===j),to=x=>x?`#e-${cid}-${x[0]}-${x[1]}`:'#text-'+cid,back=`#x-${cid}-${i}-${j}`,k=`${cid}-${i}-${j}`;RD.k=RD.k||{};place(`e-${k}`);
  const kn=()=>`<button class="btn kn" data-k="${k}" aria-pressed="${!!RD.k[k]}">${one(RD.k[k]?'✓ I know this':'I know this',RD.k[k]?'✓ حفظته':'حفظته')}</button>`;
  main.innerHTML=cr(HO(),TX(),[one(c.en,c.ar),'#text-'+cid],[one(sc[0],sc[1]),back],[one(`Line ${j+1} explained`,`شرح السطر ${j+1}`)])+`<div class="bar ua"><a class="btn" href="${back}">${svg(TXT)}&nbsp; ${one('Back to the text','العودة إلى النص')}</a>${kn()}${bmBtn('x-'+k)}</div>`+
  (e?`<div class="ls">`+step(1,one('The matn','المتن'),`<div class="mts">${mt(u.m)}</div><p class="hint">${one('Tap any word for its meaning in the dictionary.','اضغط على أي كلمة لترى معناها في المعجم.')}</p><h4>Translation</h4><p class="tr">${hl(u.t)}</p>${K}`,'k1')+
   step(2,one('Explanation','الشرح'),`<p class="tr">${hl(e.x)}</p>${u.c?`<div class="un in"><div><details class="sd"><summary>${one('Commentary (sharh) in Arabic and English','الشرح')}</summary>${sharh(u.c)}</details></div></div>`:''}`,'k2')+
   step(3,one('Example','مثال'),pics(e.s),'k4')+(e.d?step(4,one('The imams who differ, and why','الأئمة المختلفون وسبب الخلاف'),views(e.d),'k3'):'')+
   `<p class="note">The translation, the explanation, the example and the reasons were written by an AI (Claude) from al-Hidayah. No scholar has checked them, so check them with your teacher before an exam.</p></div>`
- :u.q.map(q=>lesson(M[q],'')).join(''))+
+ :u.q.map(q=>{const m=M[q],top=m.p||q,L=[m.p,...(m.s||[])].filter(Boolean);RD.at=top;(RD.r=RD.r||{})[top]=1;keepRead();return lesson(m,'')+(L.length?`<h2>${tw('Linked questions','مسائل مرتبطة')}</h2><ul class="wk">${L.map(z=>`<li><a href="#e-${X[z].at}">${tw(M[z].en,M[z].ar)}</a></li>`).join('')}</ul>`:'')}).join(''))+
  `<div class="foot"><div><a class="btn bk2" href="${to(all[n-1])}">${svg(CHV,'ic fl rv')}${one('Back','السابق')}</a><span class="mid"><b>${j+1}/${S[i].u.length}</b> <small>${one(sc[0],sc[1])}</small></span><a class="cta" href="${to(all[n+1])}">${one('Next line','السطر التالي')}${svg(CHV,'ic fl')}</a></div></div>`;
  main.onx=b=>{if(b.dataset.x==='one'){b.previousElementSibling.hidden=false;b.remove()}else if(b.dataset.k){if(RD.k[k])delete RD.k[k];else RD.k[k]=1;keepRead();b.outerHTML=kn()}};
 };
@@ -184,6 +186,6 @@ window.searchPage=async q=>{
  chs().forEach((c,n)=>A[n].forEach((s,i)=>s.u.forEach((u,j)=>{const x=[`#x-${c.id}-${i}-${j}`,u,c,i];if(has([u.m,u.t,D.sec[c.id][i].join(' '),c.en].join(' ')))L.push(x);else{const z=isP(u.c)?u.c:[[u.c||'','']],f=z.find(p=>has(p.join(' ')))||(has(plain(u.c))&&z[0]);if(f)K.push([...x,f])}})));
  const Q=Object.values(M).filter(m=>{const e=X[m.id]||{m:[]};return has([m.en,m.ar,e.t,e.x,e.ex,...e.m,...m.ops.flatMap(o=>[o[1],o[2]])].join(' '))});
  const li=x=>`<li><a href="${x[0]}"><small>${one(x[2].en,x[2].ar)}: ${secName(x[2].id,x[3])}</small><span lang="ar">${esc(x[4]?x[4][0].slice(0,260):x[1].m)}</span>${ar()?'':`<span>${hl(x[4]?x[4][1]:x[1].t)}</span>`}</a></li>`,cut=(a,n)=>a.slice(0,n).map(li).join('')+(a.length>n?`<li><p class="note" style="padding:0 16px">Showing the first ${n} of ${a.length}. Add another word to narrow it.</p></li>`:'');
- $('#sr').innerHTML=(Q.length?`<h2>${tw('Explained questions','مسائل مشروحة')} </h2><ul class="wk">${Q.slice(0,12).map(m=>`<li><a href="#m-${m.id}">${tw(m.en,m.ar)}</a></li>`).join('')}</ul>`:'')+(L.length?`<h2>${tw('In the matn','في المتن')}</h2><ul class="fr">${cut(L,40)}</ul>`:'')+(K.length?`<h2>${tw('In the commentary','في الشرح')}</h2><ul class="fr">${cut(K,30)}</ul>`:'')||`<p class="note">${one('Nothing matches those words. Try one word, or a different spelling.','لا توجد نتائج. جرب كلمة واحدة.')}</p>`;
+ $('#sr').innerHTML=(Q.length?`<h2>${tw('Explained questions','مسائل مشروحة')} </h2><ul class="wk">${Q.slice(0,12).map(m=>`<li><a href="#e-${X[m.id].at}">${tw(m.en,m.ar)}</a></li>`).join('')}</ul>`:'')+(L.length?`<h2>${tw('In the matn','في المتن')}</h2><ul class="fr">${cut(L,40)}</ul>`:'')+(K.length?`<h2>${tw('In the commentary','في الشرح')}</h2><ul class="fr">${cut(K,30)}</ul>`:'')||`<p class="note">${one('Nothing matches those words. Try one word, or a different spelling.','لا توجد نتائج. جرب كلمة واحدة.')}</p>`;
 };
 }
