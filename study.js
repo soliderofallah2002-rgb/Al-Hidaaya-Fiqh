@@ -63,6 +63,14 @@ window.lesson=(m,mid)=>{const e=X[m.id];if(!e)return mid;
  step(4,one('The imams who differ, and why','الأئمة المختلفون وسبب الخلاف'),whyBox(m)+refs(m.k,m.a,m.z,m.b),'k3')+
  `<p class="note">The translation, the explanation, the example and the reasons were written by an AI (Claude) from al-Hidayah. No scholar has checked them, so check them with your teacher before an exam.</p></div>`};
 
+let hide=false,allC=false;
+// the commentary: each piece of Arabic beside its own English, with the imams' names picked out
+const NK={'Abu Hanifah':'A','Abu Yusuf':'Y','Muhammad':'M','Zufar':'Z',"al-Shafi'i":'S',"Al-Shafi'i":'S','Malik':'K'};
+const hl=s=>s.split(/(Abu Hanifah|Abu Yusuf|Muhammad|Zufar|[Aa]l-Shafi'i|Malik)/).map((x,i)=>i%2?`<b class="ims ${NK[x]}">${esc(x)}</b>`:esc(x)).join('').replace(/\s*\[Note: (.*?)\]/g,'<small class="nt">Note: $1</small>').replace(/[\u0600-\u06ff]+(?: [\u0600-\u06ff]+)*/g,m=>`<span lang="ar" class="la">${m}</span>`);
+const isP=c=>Array.isArray(c),plain=c=>isP(c)?c.map(x=>x.join(' ')).join(' '):c||'';
+const sharh=c=>!isP(c)?`<p lang="ar" class="shr">${words(c).replace(/\n/g,'<br>')}</p>`:ar()?`<p lang="ar" class="shr">${words(c.map(x=>x[0]).join(' '))}</p>`:
+ `<div class="sg">${c.map(x=>`<div><p lang="ar" class="shr">${words(x[0])}</p><div><p class="se"${hide?' hidden':''}>${hl(x[1])}</p>${hide?'<button class="btn rv2" data-x="one">Show the English</button>':''}</div></div>`).join('')}</div>`;
+
 // home: where to go, then the three chapters
 const chs=()=>PART[0][2].split(' ').map(chOf),lines=c=>D.sec[c.id].reduce((a,s)=>a+s[2],0);
 const known=(c,i)=>Object.keys(RD.k||{}).filter(k=>k.startsWith(i===undefined?c+'-':`${c}-${i}-`)).length;
@@ -94,7 +102,6 @@ window.textPage=id=>{
  C.map(c=>`<h2>${tw(c.en,c.ar)}</h2><div class="sx">${D.sec[c.id].map((s,i)=>{const k=known(c.id,i);return `<a href="#x-${c.id}-${i}"><span class="nb">${k===s[2]?'✓':i+1}</span><span class="nm">${tw(s[0],s[1])}</span>${pb(k,s[2],'lines known')}</a>`}).join('')}</div>`).join('')+`<p style="margin-top:24px"><a class="btn" href="#book">${svg(BK)}&nbsp; ${one('Read it page by page instead','اقرأه صفحة صفحة')}</a></p>`;
  onSearch();
 };
-let hide=false,allC=false;
 window.sectionPage=async(cid,i,at,keep)=>{
  const c=chOf(cid),sc=c&&D.sec[cid][i];if(!sc)return textPage();drawNav('text');document.body.dataset.view='x';const h=location.hash;
  let S;try{S=await get(`text/${cid}.json`)}catch(e){main.innerHTML=`<p class="note">${t('fail')}</p>`;return}
@@ -102,8 +109,8 @@ window.sectionPage=async(cid,i,at,keep)=>{
  const O=chs(),ci=O.indexOf(c),lnk=(x,n)=>`#x-${x.id}-${n}`,pv=i?lnk(c,i-1):ci?lnk(O[ci-1],D.sec[O[ci-1].id].length-1):'#text',nx=i+1<Z.length?lnk(c,i+1):ci+1<O.length?lnk(O[ci+1],0):'#text';
  main.innerHTML=cr(HO(),TX(),[one(c.en,c.ar),'#text-'+cid],[one(sc[0],sc[1])])+`<div class="ban"><span class="med">${icon(cid)}</span><div><h1>${tw(sc[0],sc[1])}</h1><p id="kn"></p></div></div>
  <div class="bar">${ar()?'':`<button class="btn" data-x="hide" aria-pressed="${hide}">${hide?'Show the translations':'Hide the translations and test myself'}</button>`}<button class="btn" data-x="all" aria-pressed="${allC}">${one(allC?'Close the commentary':'Open all the commentary',allC?'إغلاق الشرح':'فتح جميع الشرح')}</button></div><p class="hint">${one('Tap any Arabic word for its meaning in the dictionary.','اضغط على أي كلمة لترى معناها في المعجم.')}</p>`+
- (s.p?`<div class="un pre"><p lang="ar" class="shr">${words(s.p)}</p></div>`:'')+
- s.u.map((u,j)=>{const k=`${cid}-${i}-${j}`,ok=RD.k[k];return `<article class="un${ok?' ok':''}" id="u${j}"><span class="nb">${j+1}</span><div>${mt(u.m)}${ar()?'':`<p class="tr"${hide?' hidden':''}>${esc(u.t)}</p>${hide?'<button class="btn rv2" data-x="one">Show the translation</button>':''}`}${u.c?`<details class="sd"${allC||at===j?' open':''}><summary>${one('Commentary (sharh)','الشرح')}</summary><p lang="ar" class="shr">${words(u.c).replace(/\n/g,'<br>')}</p></details>`:''}${(u.q||[]).map(q=>whyDet(M[q],1)).join('')}<div class="ua">${(u.q||[]).map(q=>`<a class="btn ex" href="#m-${q}">${svg(PICI)}&nbsp; ${one('Explained with an example','مشروحة بمثال')}</a>`).join('')}<button class="btn kn" data-k="${k}" aria-pressed="${!!ok}">${one(ok?'✓ I know this':'I know this',ok?'✓ حفظته':'حفظته')}</button><a class="pgl" href="#p-${u.r.join('-')}">${ar()?'الهداية':'Page'} <bdi>${D.pg[u.r[0]].join('/')}</bdi></a></div></div></article>`}).join('')+
+ (plain(s.p).replace(/[^\u0621-\u064a]/g,'').length>24?`<div class="un pre"><div>${sharh(s.p)}</div></div>`:'')+
+ s.u.map((u,j)=>{const k=`${cid}-${i}-${j}`,ok=RD.k[k];return `<article class="un${ok?' ok':''}" id="u${j}"><span class="nb">${j+1}</span><div>${mt(u.m)}${ar()?'':`<p class="tr"${hide?' hidden':''}>${hl(u.t)}</p>${hide?'<button class="btn rv2" data-x="one">Show the translation</button>':''}`}${u.c?`<details class="sd"${allC||at===j?' open':''}><summary>${one(isP(u.c)?'Commentary (sharh) in Arabic and English':'Commentary (sharh)','الشرح')}</summary>${sharh(u.c)}</details>`:''}${(u.q||[]).map(q=>whyDet(M[q],1)).join('')}<div class="ua">${(u.q||[]).map(q=>`<a class="btn ex" href="#m-${q}">${svg(PICI)}&nbsp; ${one('Explained with an example','مشروحة بمثال')}</a>`).join('')}<button class="btn kn" data-k="${k}" aria-pressed="${!!ok}">${one(ok?'✓ I know this':'I know this',ok?'✓ حفظته':'حفظته')}</button><a class="pgl" href="#p-${u.r.join('-')}">${ar()?'الهداية':'Page'} <bdi>${D.pg[u.r[0]].join('/')}</bdi></a></div></div></article>`}).join('')+
  (ar()?'':'<p class="note">The translations were written by an AI (Claude) and no scholar has checked them. A program split the text into lines, so a few start or end in the middle of a sentence.</p>')+
  `<div class="foot"><div><a class="btn bk2" href="${pv}">${svg(CHV,'ic fl rv')}${one('Back','السابق')}</a><span class="mid"><b>${i+1}/${Z.length}</b> <small>${one(c.en,c.ar)}</small></span><a class="cta" href="${nx}">${one('Next section','الباب التالي')}${svg(CHV,'ic fl')}</a></div></div>`;
  const cnt=()=>{$('#kn').innerHTML=one(`${known(cid,i)} of ${s.u.length} lines known`,`حفظت ${known(cid,i)} من ${s.u.length}`)};cnt();
@@ -120,9 +127,9 @@ window.searchPage=async q=>{
  main.innerHTML=cr(HO(),[one('Search','البحث')])+form(q)+`<div id="sr"><p class="note">${t('busy')}</p></div>`;onSearch();
  let A;try{A=await Promise.all(chs().map(c=>get(`text/${c.id}.json`)))}catch(e){if(location.hash===h)$('#sr').innerHTML=`<p class="note">${t('fail')}</p>`;return}
  if(location.hash!==h)return;const L=[],K=[];
- chs().forEach((c,n)=>A[n].forEach((s,i)=>s.u.forEach((u,j)=>{const x=[`#x-${c.id}-${i}-${j}`,u,c,i];if(has([u.m,u.t,D.sec[c.id][i].join(' '),c.en].join(' ')))L.push(x);else if(has(u.c))K.push(x)})));
+ chs().forEach((c,n)=>A[n].forEach((s,i)=>s.u.forEach((u,j)=>{const x=[`#x-${c.id}-${i}-${j}`,u,c,i];if(has([u.m,u.t,D.sec[c.id][i].join(' '),c.en].join(' ')))L.push(x);else{const z=isP(u.c)?u.c:[[u.c||'','']],f=z.find(p=>has(p.join(' ')))||(has(plain(u.c))&&z[0]);if(f)K.push([...x,f])}})));
  const Q=Object.values(M).filter(m=>{const e=X[m.id]||{m:[]};return has([m.en,m.ar,e.t,e.x,e.ex,...e.m,...m.ops.flatMap(o=>[o[1],o[2]])].join(' '))});
- const li=x=>`<li><a href="${x[0]}"><small>${one(x[2].en,x[2].ar)}: ${secName(x[2].id,x[3])}</small><span lang="ar">${esc(x[1].m)}</span>${ar()?'':`<span>${esc(x[1].t)}</span>`}</a></li>`,cut=(a,n)=>a.slice(0,n).map(li).join('')+(a.length>n?`<li><p class="note" style="padding:0 16px">Showing the first ${n} of ${a.length}. Add another word to narrow it.</p></li>`:'');
+ const li=x=>`<li><a href="${x[0]}"><small>${one(x[2].en,x[2].ar)}: ${secName(x[2].id,x[3])}</small><span lang="ar">${esc(x[4]?x[4][0].slice(0,260):x[1].m)}</span>${ar()?'':`<span>${hl(x[4]?x[4][1]:x[1].t)}</span>`}</a></li>`,cut=(a,n)=>a.slice(0,n).map(li).join('')+(a.length>n?`<li><p class="note" style="padding:0 16px">Showing the first ${n} of ${a.length}. Add another word to narrow it.</p></li>`:'');
  $('#sr').innerHTML=(Q.length?`<h2>${tw('Explained questions','مسائل مشروحة')} </h2><ul class="wk">${Q.slice(0,12).map(m=>`<li><a href="#m-${m.id}">${tw(m.en,m.ar)}</a></li>`).join('')}</ul>`:'')+(L.length?`<h2>${tw('In the matn','في المتن')}</h2><ul class="fr">${cut(L,40)}</ul>`:'')+(K.length?`<h2>${tw('In the commentary','في الشرح')}</h2><ul class="fr">${cut(K,30)}</ul>`:'')||`<p class="note">${one('Nothing matches those words. Try one word, or a different spelling.','لا توجد نتائج. جرب كلمة واحدة.')}</p>`;
 };
 }

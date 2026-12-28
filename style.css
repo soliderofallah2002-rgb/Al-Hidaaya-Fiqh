@@ -376,3 +376,11 @@ main:focus-visible{outline:0}
 .yd{border-top:1px solid var(--rule)}.yd>summary{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 18px;font-weight:600;color:#4c2a94}.yd>summary:before{border-color:#6d3fc4}.yd>.yb{padding:6px 18px 18px}.yt{margin:0 18px 10px;color:var(--soft)}
 .un details.yd{border:1px solid #d9c8fb;background:#fbf8ff}.un details.yd>summary{color:#4c2a94}.un details.yd p{padding:0;margin-bottom:9px}.un details.yd .yq{padding:7px 13px}.un details.yd .yt{margin:0 18px 10px}.un details.yd .yx{padding:6px 12px}.un details.yd .note{margin:0}
 @media (max-width:640px){.yc{grid-template-columns:1fr}.yd>.yb{padding:4px 12px 14px}.un details.yd .yt,.yt{margin-inline:12px}.yq{font-size:1.2rem!important}}
+
+/* The commentary in Arabic and English */
+.sg{padding:2px 16px 12px}.sg>div{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;padding:12px 0;direction:rtl}.sg>div+div{border-top:1px solid #eadfb8}.sg>div>*{direction:rtl;min-width:0}.sg>div>div{direction:ltr;text-align:left}
+.un details .sg p{padding:0;margin:0}.un .sg .se,.un.pre .se{line-height:1.65;font-size:1.03rem}.un.pre .sg{padding:0}
+.ims{font-weight:600}.ims.A{color:#0b6a4d}.ims.Y{color:#1d56ab}.ims.M{color:#b4362c}.ims.Z{color:#856400}.ims.S{color:#0b636b}.ims.K{color:#7a4c08}
+.nt{display:block;margin-top:7px;padding:5px 11px;border-radius:9px;background:#ffeaa6;color:#5b4300;font-size:.9rem;line-height:1.5}.la{font-size:1.15em;text-align:start;unicode-bidi:isolate}
+[dir=rtl] .se{direction:ltr;text-align:left}
+@media (max-width:760px){.sg{padding:2px 12px 10px}.sg>div{grid-template-columns:1fr;gap:8px}}
