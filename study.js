@@ -1,0 +1,114 @@
+'use strict';
+// The home page, the text line by line, and the matn, explanation, example and pictures for each question
+{
+const la=()=>ar()?' lang="ar"':'';
+// pictures: plain objects only, no faces and no animals
+const G='#ffc93c',N='#0b7a62',B='#3b8fe0',R='#e2574c',W='#fff',INK='#17443a',S='#f3e3c0',O='#f2994a',V='#8a63d2';
+const c=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,r=(x,y,w,h,f,q=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}"/>`,p=(d,f)=>`<path d="${d}" fill="${f}"/>`,l=(d,s,w=3)=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const rays=(x,y,a,b,s)=>[...Array(8).keys()].map(i=>{const t=i*Math.PI/4;return l(`M${(x+a*Math.cos(t)).toFixed(1)} ${(y+a*Math.sin(t)).toFixed(1)}L${(x+b*Math.cos(t)).toFixed(1)} ${(y+b*Math.sin(t)).toFixed(1)}`,s)}).join('');
+const coin=(x,y,q=11)=>c(x,y,q,'#d99a10')+c(x,y,q-2.5,G);
+const wheel=(x,y)=>c(x,y,6,INK)+c(x,y,2.5,W);
+const PIC={
+ sun:()=>c(32,32,13,G)+rays(32,32,18,25,O),moon:()=>r(4,4,56,56,'#27437a',14)+p('M42 40A16 16 0 1 1 30 14a13 13 0 0 0 12 26z',G)+c(46,18,2,W)+c(50,30,1.6,W)+c(14,46,1.6,W),
+ dawn:()=>r(4,8,56,48,'#ffd9a8',12)+p('M14 44a18 18 0 0 1 36 0z',G)+r(4,44,56,12,N,6)+l('M32 20v-6M18 26l-4-4M46 26l4-4',O),eclipse:()=>c(32,32,20,G)+rays(32,32,23,28,O)+c(35,32,17,INK),
+ stick:()=>r(6,48,52,6,S,3)+r(18,16,5,34,'#9b6a3c',2)+p('M22 50l30-3v3z',INK)+c(50,14,7,G),mosque:()=>r(10,34,38,20,S)+p('M14 34c0-10 9-13 15-19 6 6 15 9 15 19z',N)+r(50,18,7,36,N,2)+p('M49 18l4.500-8 4.500 8z',G)+p('M24 54V45a5 5 0 0 1 10 0v9z',INK)+l('M29 15v-5',G,2),
+ mat:()=>r(16,6,32,52,R,3)+r(20,10,24,44,'#f6b8a8',2)+p('M24 50V26c0-6 5-7 8-11 3 4 8 5 8 11v24z',N)+c(32,31,3.500,G),book:()=>p('M32 16C24 10 14 10 6 13v36c8-3 18-3 26 3z',N)+p('M32 16c8-6 18-6 26-3v36c-8-3-18-3-26 3z','#14997b')+p('M32 19c-7-5-14-5-21-3v28c7-2 14-2 21 3z',W)+p('M32 19c7-5 14-5 21-3v28c-7-2-14-2-21 3z','#fdf6e3')+l('M16 23h10M16 29h10M38 23h10M38 29h10','#b9c9c2',2),
+ speech:()=>p('M10 10h44a5 5 0 0 1 5 5v23a5 5 0 0 1-5 5H30L18 55V43h-8a5 5 0 0 1-5-5V15a5 5 0 0 1 5-5z',B)+l('M16 21h32M16 30h22',W),quiet:()=>p('M8 25h10l13-11v36L18 39H8z',N)+l('M42 25l13 14M55 25L42 39',R,4),
+ coin:()=>coin(32,32,20)+l('M32 23v18',INK,3),coins:()=>coin(22,42,13)+coin(42,44,13)+coin(33,22,13),ring:()=>c(32,40,17,'#d99a10')+c(32,40,12,W)+p('M24 14h16l5 7-13 12L19 21z',B),
+ sack:()=>p('M20 20c-14 10-14 36-4 38h32c10-2 10-28-4-38z','#d9a860')+p('M18 10h28l-4 11H22z','#b9843c')+l('M21 21h22',R)+l('M32 32v16M32 36l-6-4M32 36l6-4M32 43l-6-4M32 43l6-4',W,2.500),date:()=>p('M8 44h48c-3 10-12 14-24 14S11 54 8 44z',N)+['20 36','32 38','44 36','26 26','38 26'].map(a=>{const [x,y]=a.split(' ');return `<ellipse cx="${x}" cy="${y}" rx="6" ry="9" fill="#8a4a22"/>`}).join('')+l('M32 18q2-8 10-10',N),
+ bottle:()=>p('M27 6h10v14c7 4 9 9 9 16v18a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V36c0-7 2-12 9-16z','#7a2e4d')+r(18,38,28,11,S)+l('M12 12l40 40',R,5),house:()=>p('M32 8L6 32h8v24h36V32h8z',S)+p('M32 6L4 32l4 4 24-22 24 22 4-4z',R)+r(27,38,11,18,INK,2)+r(41,36,7,7,B,1),
+ key:()=>c(20,24,12,G)+c(20,24,5,W)+l('M29 33l22 22M44 48l6-6M51 55l5-5',G,6),scroll:()=>r(12,10,40,44,'#fdf3d7',3)+r(8,7,48,7,'#c99a4b',3)+r(8,50,48,7,'#c99a4b',3)+l('M19 23h26M19 31h26M19 39h16','#8a7a5a',2.500),
+ pearl:()=>p('M6 34a26 20 0 0 0 52 0z','#f2a7a0')+p('M6 32a26 22 0 0 1 52 0l-26 4z','#ffd0ca')+c(32,33,9,W)+c(29,30,2.500,'#e6eef5'),hive:()=>p('M32 6c-10 0-12 8-12 8-7 2-7 10-7 10-6 2-6 11-6 11-3 3-3 11 0 14h50c3-3 3-11 0-14 0 0 0-9-6-11 0 0 0-8-7-10 0 0-2-8-12-8z',G)+l('M20 15h24M13 26h38M8 37h48','#d08a10')+c(32,43,5,INK)+r(14,49,36,7,'#9b6a3c',2),
+ scale:()=>r(30,10,4,42,INK,2)+r(18,52,28,5,INK,2)+l('M12 16h40',INK)+p('M4 34h20a10 9 0 0 1-20 0zM40 34h20a10 9 0 0 1-20 0z',G)+l('M14 16L5 34M14 16l9 18M50 16l-9 18M50 16l9 18','#8aa',1.500),clock:()=>c(32,32,25,N)+c(32,32,20,W)+l('M32 18v14l9 6',R,3.500),
+ person:()=>c(32,17,10,'#e0b48a')+p('M10 58c0-20 8-29 22-29s22 9 22 29z',B),hands:()=>p('M29 56C12 50 12 34 14 14c0-4 6-4 6 0l2 16 6 8c3 4 3 10 1 18z','#e0b48a')+p('M35 56c17-6 17-22 15-42 0-4-6-4-6 0l-2 16-6 8c-3 4-3 10-1 18z','#eac39d')+r(18,53,12,6,B,2)+r(34,53,12,6,B,2),
+ robe:()=>p('M22 8h20l14 12-7 10-6-4v32H21V26l-6 4-7-10z',V)+p('M26 8a6 6 0 0 0 12 0z',W)+l('M32 20v34','#b79af0',2),ear:()=>c(32,32,26,'#ffe9cf')+p('M22 30c0-20 24-20 24-1 0 9-8 10-8 18 0 8-12 8-12 0','#e0b48a')+l('M28 30c0-9 12-9 12 0 0 5-6 4-6 9',INK,2.500),
+ eye:()=>c(32,32,26,'#dff1ff')+c(28,28,12,W)+l('M37 37l12 12',INK,6)+`<circle cx="28" cy="28" r="12" fill="none" stroke="${INK}" stroke-width="4"/>`,road:()=>r(4,8,56,50,'#9ed9a0',10)+p('M26 8h12l14 50H12z','#5b6b73')+l('M32 14v6M32 28v8M32 44v9',W),
+ rain:()=>p('M16 36a11 11 0 0 1 2-22 15 15 0 0 1 28 3 10 10 0 0 1 2 19z','#7f9fb8')+l('M18 44l-3 10M30 44l-3 10M42 44l-3 10',B,4),calendar:()=>r(8,12,48,44,W,6)+p('M8 24v-6a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v6z',R)+l('M20 7v9M44 7v9',INK,4)+[0,1,2,3,4,5].map(i=>r(15+i%3*13,30+(i>2?12:0),8,8,i===4?G:'#d7e6e0',2)).join('')+`<rect x="8" y="12" width="48" height="44" rx="6" fill="none" stroke="${INK}" stroke-width="2"/>`,
+ box:()=>p('M32 8l24 11v27L32 58 8 46V19z','#c98f4e')+p('M32 31l24-12v27L32 58z','#a9713a')+p('M32 8l24 11-24 12L8 19z','#e3b57d')+l('M20 13l24 12v8',S),tag:()=>p('M8 8h24l26 26a4 4 0 0 1 0 5L39 58a4 4 0 0 1-5 0L8 32z',O)+c(19,19,5,W)+l('M28 34l10 10M35 27l10 10',W),
+ cart:()=>'' ,handshake:()=>r(3,24,17,18,B,3)+r(44,24,17,18,N,3)+p('M18 26l14-3 14 4v13L34 48c-3 2-6 0-8-2l-8-6z','#e0b48a')+l('M30 30l8 8M26 34l8 8','#b9845a',2.500),land:()=>r(4,8,56,48,'#bfe8ff',10)+p('M4 40c14-12 30 2 56-8v18a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z','#6cbf6c')+l('M18 50v-9M28 52v-10M38 50v-9M48 50v-9','#2f8a4a')+c(47,19,6,G),
+ water:()=>r(4,8,56,48,'#d3efff',10)+p('M4 32q7-7 14 0t14 0 14 0 14 0v18a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z',B)+l('M10 44q6-5 12 0t12 0 12 0','#a8d5ff'),question:()=>c(32,32,26,V)+l('M23 25c0-13 19-12 19-1 0 7-10 7-10 14',W,5)+c(32,47,3.500,W),
+ tick:()=>c(32,32,26,'#1f9d68')+l('M20 33l9 9 16-19',W,6),cross:()=>c(32,32,26,R)+l('M22 22l20 20M42 22L22 42',W,6),town:()=>r(4,52,56,5,N,2)+r(8,24,14,28,B)+r(24,12,16,40,V)+r(42,30,14,22,O)+[[11,29],[16,29],[11,37],[16,37],[28,18],[34,18],[28,27],[34,27],[28,36],[34,36],[46,35],[51,35]].map(a=>r(a[0],a[1],3,4,'#fff3c4')).join(''),
+ village:()=>r(4,48,56,9,'#8fce8f',4)+p('M8 48V36l10-9 10 9v12z',S)+p('M5 37l13-12 13 12z',R)+r(15,40,6,8,INK)+l('M46 48V34','#9b6a3c',4)+c(46,27,10,N),meat:()=>p('M14 40C6 22 26 8 42 14s16 24 2 32-26 6-30-6z',R)+p('M21 37c-4-10 7-20 18-16s9 14 0 19-16 4-18-3z','#ff9d93')+c(30,30,5,W)+l('M14 42l-7 8',S,6),
+ phone:()=>r(18,5,28,54,INK,6)+r(21,12,22,36,'#a9e2ff',2)+c(32,53.500,2.500,W),laptop:()=>r(12,14,40,28,INK,4)+r(16,18,32,20,'#a9e2ff',1)+p('M4 44h56l-4 8H8z','#8fa3a0'),car:()=>p('M6 42V32l8-2 7-12h22l8 12 7 3v9z',R)+p('M20 30l5-8h6v8zM34 22h7l5 8H34z','#cfeeff')+wheel(18,43)+wheel(46,43),
+ van:()=>p('M4 44V18a4 4 0 0 1 4-4h30v30zM40 20h10l10 13v11H40z',B)+p('M44 24h5l6 9H44z','#d9f2ff')+wheel(17,45)+wheel(48,45),bike:()=>`<circle cx="16" cy="42" r="11" fill="none" stroke="${INK}" stroke-width="3"/><circle cx="48" cy="42" r="11" fill="none" stroke="${INK}" stroke-width="3"/>`+l('M16 42l10-18h16l6 18M26 24l8 18h-18M34 42l8-18M42 24l-2-6h7M22 22h8',R,3.500)
+};
+const pic=k=>`<svg class="pic" viewBox="0 0 64 64" aria-hidden="true">${(PIC[k]||PIC.question)()}</svg>`;
+// the stick and its shadow, for the end of Zuhr
+const shadow=()=>{const bar=(y,n,f,t)=>`<g>${r(60,y-60,7,60,'#9b6a3c',2)}${p(`M64 ${y}h${12+60*n}v7H64z`,INK)}${p(`M64 ${y}h12v7H64z`,'#7a9a90')}<rect x="20" y="${y+7}" width="330" height="3" fill="#d9c79a"/><text x="${84+60*n}" y="${y+6}" fill="${f}">${t}</text></g>`;
+ return `<svg class="sh" viewBox="0 0 360 250" role="img" aria-label="A stick with a shadow equal to its length, and one with a shadow twice its length">${c(28,24,13,G)}${bar(100,1,'#0b7a62','1 × its length')}${bar(210,2,'#b03a30','2 × its length')}<text x="60" y="126">Zuhr ends: Abu Yusuf, Muhammad</text><text x="60" y="236">Zuhr ends: Abu Hanifah</text></svg><p class="cp">The grey part is the shadow that was already there at midday. It is not counted.</p>`};
+const graph=g=>g.k?shadow():`<div class="gr">${g.rows.map(([n,b])=>`<div class="gl"><b>${esc(n)}</b><div>${b.map(([t,k,w])=>`<span class="b${k}" style="flex:${w||1} 1 0">${esc(t)}</span>`).join('')}</div></div>`).join('')}</div>`;
+const words=s=>esc(s).replace(/[\u0621-\u0655\u0670\u0671]+/g,w=>`<span class="w">${w}</span>`);
+const step=(n,t,h,k='')=>`<section class="tc ${k}"><h3><span class="nb">${n}</span>${t}</h3>${h}</section>`;
+const whoTag=w=>w==='*'?`<span class="who all">All</span>`:[...w].map(k=>`<span class="who ${k}">${IM[k][0]}</span>`).join(' ');
+const mt=m=>`<p class="mt" lang="ar">${words(m)}</p>`;
+window.lesson=(m,mid)=>{const e=X[m.id];if(!e)return mid;
+ return `<div class="ls"><h2 class="lh">${tw(m.en,m.ar)}</h2>`+
+ step(1,e.c?one('The text, from the commentary','النص من الشرح'):one('The matn','المتن'),`<div class="mts">${e.m.map(mt).join('')}</div><p class="hint">${one('Tap any word for its meaning in the dictionary.','اضغط على أي كلمة لترى معناها في المعجم.')}</p><h4>Translation</h4><p class="tr">${esc(e.t)}</p><h4>Key words</h4><ul class="kw">${e.w.map(x=>`<li><b lang="ar">${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ul><a class="btn" href="#x-${e.at}">${svg(BK)}&nbsp; ${one('Read it in the text with its commentary','اقرأه في النص مع الشرح')}</a>`,'k1')+
+ step(2,one('Explanation','الشرح'),`<p class="tr">${esc(e.x)}</p>${e.g?graph(e.g):''}`,'k2')+
+ step(3,one('Who says what, with the daleel','أقوال الأئمة وأدلتهم'),mid,'k3')+
+ step(4,one('Example','مثال'),`<p class="tr">${esc(e.ex)}</p><ol class="sy">${e.s.map(x=>`<li>${pic(x[0])}<span>${esc(x[1])}</span></li>`).join('')}</ol><div class="oc">${e.o.map(x=>`<div class="b${x[1]}"><span class="ws">${whoTag(x[0])}</span><p>${esc(x[2])}</p></div>`).join('')}</div>`,'k4')+
+ `<p class="note">The translation, explanation and example were written by an AI (Claude) from al-Hidayah. No scholar has checked them, so check them with your teacher before an exam.</p></div>`};
+
+// home: where to go, then the three chapters
+const chs=()=>PART[0][2].split(' ').map(chOf),lines=c=>D.sec[c.id].reduce((a,s)=>a+s[2],0);
+const known=(c,i)=>Object.keys(RD.k||{}).filter(k=>k.startsWith(i===undefined?c+'-':`${c}-${i}-`)).length;
+const pb=(n,t,w)=>`<span class="pg"><span class="strip" aria-hidden="true"><i class="g" style="width:${n/t*100}%"></i></span><small>${ar()?`${n} من ${t}`:`${n} of ${t} ${w}`}</small></span>`;
+const secName=(c,i)=>one(D.sec[c][i][0],D.sec[c][i][1]);
+const form=v=>`<form class="hs" id="hs" role="search"><input type="search" name="q" value="${esc(v||'')}" placeholder="${ar()?'ابحث في المتن والشرح والمسائل':'Search in Arabic or English'}" aria-label="${ar()?'بحث':'Search'}"><button class="cta">${one('Search','بحث')}</button></form>`;
+const onSearch=()=>{$('#hs').onsubmit=e=>{e.preventDefault();const q=new FormData(e.target).get('q').trim();if(q.length>1){const h='#s-'+encodeURIComponent(q);location.hash===h?route():location.hash=h}}};
+const TXT='M5 4h14v16H5zM9 9h6M9 13h6',PICI='M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01',TK='M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h10';
+window.homePage=()=>{
+ drawNav('');const q=RD.at&&M[RD.at],x=RD.tx&&RD.tx.split('-');
+ const T=(h,k,i,a,b,z)=>`<a class="tile ${k}" href="${h}"><span class="ti">${svg(i)}</span><b>${one(a,b)}</b><span>${z}</span></a>`;
+ main.innerHTML=`<div class="hero h3"><h1><span lang="ar">موسوعة الفقه الحنفي</span>${ar()?'':'<span>Study and revise al-Hidayah: Prayer, Zakah and Sales</span>'}</h1>${form()}</div>
+ <h2>${tw('What do you want to do?','ماذا تريد أن تفعل؟')}</h2><div class="tiles">${
+  T('#text','t1',TXT,'Study the text','ادرس النص',one('The ibarah line by line, with translation and commentary','العبارة سطرا سطرا مع الشرح'))+
+  T('#learn','t2',PICI,'Explained with pictures','المسائل مشروحة بالصور',one('Each question: matn, explanation and an example','لكل مسألة متنها وشرحها ومثالها'))+
+  T('#revise','t3',TK,'Test yourself','اختبر نفسك',one('Questions on each chapter, and what to revise','أسئلة على كل كتاب وما يحتاج إلى مراجعة'))+
+  T('#book','t4',BK,'Read the book','اقرأ الكتاب',one('The Arabic pages, one after another','صفحات الكتاب متتابعة'))}</div>
+ ${q||x?`<h2>${tw('Carry on','تابع')}</h2><div class="cons">${x?`<a class="con" href="#x-${RD.tx}"><small>${one('The text','النص')}</small><b>${one(chOf(x[0]).en,chOf(x[0]).ar)}: ${secName(x[0],x[1])}</b>${svg(CHV,'ic fl')}</a>`:''}${q?`<a class="con" href="#m-${q.id}"><small>${one('Explained with pictures','مسألة مشروحة')}</small><b>${one(q.en,q.ar)}</b>${svg(CHV,'ic fl')}</a>`:''}</div>`:''}
+ <h2>${tw('Go to a chapter','اختر كتابا')}</h2><div class="cc">${chs().map(c=>`<section><h3>${icon(c.id)}<span class="nm">${tw(c.en,c.ar)}</span></h3><a href="#text-${c.id}">${svg(TXT)}<span class="nm">${one('Text','النص')}</span>${pb(known(c.id),lines(c),'lines known')}</a><a href="#c-${c.id}">${svg(PICI)}<span class="nm">${one('Explained','مشروح')}</span>${bar(mains(c))}</a><a href="#t-${c.id}">${svg(TK)}<span class="nm">${one('Test','اختبار')}</span>${svg(CHV,'ic fl')}</a></section>`).join('')}</div>
+ <div class="hero im"><div id="inst" hidden></div></div><p id="visits" hidden></p>`;
+ onSearch();if(window.drawInst)drawInst();if(window.drawVisits)drawVisits();
+};
+const cr=(...a)=>`<nav class="cr" aria-label="${ar()?'موضعك':'Where you are'}">${a.map(x=>x[1]?`<a href="${x[1]}">${x[0]}</a>`:`<span>${x[0]}</span>`).join('')}</nav>`;
+const HO=()=>[one('Home','الرئيسية'),'#home'],TX=()=>[one('Text','النص'),'#text'];
+// the text: chapters and their sections
+window.textPage=id=>{
+ drawNav('text');const C=id?[chOf(id)].filter(Boolean):chs();
+ main.innerHTML=cr(HO(),id&&C[0]?TX():[one('Text','النص')],...(id&&C[0]?[[one(C[0].en,C[0].ar)]]:[]))+banner(svg(TXT),'Study the text','ادرس النص',one('Every line of the matn with its translation, and the whole Arabic commentary under it','كل سطر من المتن وتحته الشرح كاملا'))+form()+
+ C.map(c=>`<h2>${tw(c.en,c.ar)}</h2><div class="sx">${D.sec[c.id].map((s,i)=>{const k=known(c.id,i);return `<a href="#x-${c.id}-${i}"><span class="nb">${k===s[2]?'✓':i+1}</span><span class="nm">${tw(s[0],s[1])}</span>${pb(k,s[2],'lines known')}</a>`}).join('')}</div>`).join('')+`<p style="margin-top:24px"><a class="btn" href="#book">${svg(BK)}&nbsp; ${one('Read it page by page instead','اقرأه صفحة صفحة')}</a></p>`;
+ onSearch();
+};
+let hide=false,allC=false;
+window.sectionPage=async(cid,i,at,keep)=>{
+ const c=chOf(cid),sc=c&&D.sec[cid][i];if(!sc)return textPage();drawNav('text');document.body.dataset.view='x';const h=location.hash;
+ let S;try{S=await get(`text/${cid}.json`)}catch(e){main.innerHTML=`<p class="note">${t('fail')}</p>`;return}
+ if(location.hash!==h)return;const s=S[i],Z=D.sec[cid];RD.k=RD.k||{};RD.tx=cid+'-'+i;keepRead();
+ const O=chs(),ci=O.indexOf(c),lnk=(x,n)=>`#x-${x.id}-${n}`,pv=i?lnk(c,i-1):ci?lnk(O[ci-1],D.sec[O[ci-1].id].length-1):'#text',nx=i+1<Z.length?lnk(c,i+1):ci+1<O.length?lnk(O[ci+1],0):'#text';
+ main.innerHTML=cr(HO(),TX(),[one(c.en,c.ar),'#text-'+cid],[one(sc[0],sc[1])])+`<div class="ban"><span class="med">${icon(cid)}</span><div><h1>${tw(sc[0],sc[1])}</h1><p id="kn"></p></div></div>
+ <div class="bar">${ar()?'':`<button class="btn" data-x="hide" aria-pressed="${hide}">${hide?'Show the translations':'Hide the translations and test myself'}</button>`}<button class="btn" data-x="all" aria-pressed="${allC}">${one(allC?'Close the commentary':'Open all the commentary',allC?'إغلاق الشرح':'فتح جميع الشرح')}</button></div><p class="hint">${one('Tap any Arabic word for its meaning in the dictionary.','اضغط على أي كلمة لترى معناها في المعجم.')}</p>`+
+ (s.p?`<div class="un pre"><p lang="ar" class="shr">${words(s.p)}</p></div>`:'')+
+ s.u.map((u,j)=>{const k=`${cid}-${i}-${j}`,ok=RD.k[k];return `<article class="un${ok?' ok':''}" id="u${j}"><span class="nb">${j+1}</span><div>${mt(u.m)}${ar()?'':`<p class="tr"${hide?' hidden':''}>${esc(u.t)}</p>${hide?'<button class="btn rv2" data-x="one">Show the translation</button>':''}`}${u.c?`<details${allC||at===j?' open':''}><summary>${one('Commentary (sharh)','الشرح')}</summary><p lang="ar" class="shr">${words(u.c).replace(/\n/g,'<br>')}</p></details>`:''}<div class="ua">${(u.q||[]).map(q=>`<a class="btn ex" href="#m-${q}">${svg(PICI)}&nbsp; ${one('Explained with an example','مشروحة بمثال')}</a>`).join('')}<button class="btn kn" data-k="${k}" aria-pressed="${!!ok}">${one(ok?'✓ I know this':'I know this',ok?'✓ حفظته':'حفظته')}</button><a class="pgl" href="#p-${u.r.join('-')}">${ar()?'الهداية':'Page'} <bdi>${D.pg[u.r[0]].join('/')}</bdi></a></div></div></article>`}).join('')+
+ (ar()?'':'<p class="note">The translations were written by an AI (Claude) and no scholar has checked them. A program split the text into lines, so a few start or end in the middle of a sentence.</p>')+
+ `<div class="foot"><div><a class="btn bk2" href="${pv}">${svg(CHV,'ic fl rv')}${one('Back','السابق')}</a><span class="mid"><b>${i+1}/${Z.length}</b> <small>${one(c.en,c.ar)}</small></span><a class="cta" href="${nx}">${one('Next section','الباب التالي')}${svg(CHV,'ic fl')}</a></div></div>`;
+ const cnt=()=>{$('#kn').innerHTML=one(`${known(cid,i)} of ${s.u.length} lines known`,`حفظت ${known(cid,i)} من ${s.u.length}`)};cnt();
+ main.onx=(b)=>{const y=scrollY;if(b.dataset.x==='hide'){hide=!hide;sectionPage(cid,i,at,1).then(()=>scrollTo(0,y))}
+  else if(b.dataset.x==='all'){allC=!allC;main.querySelectorAll('.un details').forEach(d=>d.open=allC);b.setAttribute('aria-pressed',allC);b.innerHTML=one(allC?'Close the commentary':'Open all the commentary',allC?'إغلاق الشرح':'فتح جميع الشرح')}
+  else if(b.dataset.x==='one'){b.previousElementSibling.hidden=false;b.remove()}
+  else if(b.dataset.k){const k=b.dataset.k,on=!RD.k[k];if(on)RD.k[k]=1;else delete RD.k[k];keepRead();b.setAttribute('aria-pressed',on);b.innerHTML=one(on?'✓ I know this':'I know this',on?'✓ حفظته':'حفظته');b.closest('.un').classList.toggle('ok',on);cnt()}};
+ const u=at>=0&&!keep&&$('#u'+at);if(u){u.classList.add('hit');u.scrollIntoView({block:'start'})}
+};
+main.addEventListener('click',e=>{const b=e.target.closest('[data-x],[data-k].kn');if(b&&main.onx)main.onx(b)});
+// search: the matn, its translation, the commentary and the questions
+window.searchPage=async q=>{
+ drawNav('');document.body.dataset.page='find';const h=location.hash,w=norm(q).split(/\s+/).filter(Boolean),has=s=>{s=norm(s);return w.every(x=>s.includes(x))};
+ main.innerHTML=cr(HO(),[one('Search','البحث')])+form(q)+`<div id="sr"><p class="note">${t('busy')}</p></div>`;onSearch();
+ let A;try{A=await Promise.all(chs().map(c=>get(`text/${c.id}.json`)))}catch(e){if(location.hash===h)$('#sr').innerHTML=`<p class="note">${t('fail')}</p>`;return}
+ if(location.hash!==h)return;const L=[],K=[];
+ chs().forEach((c,n)=>A[n].forEach((s,i)=>s.u.forEach((u,j)=>{const x=[`#x-${c.id}-${i}-${j}`,u,c,i];if(has([u.m,u.t,D.sec[c.id][i].join(' '),c.en].join(' ')))L.push(x);else if(has(u.c))K.push(x)})));
+ const Q=Object.values(M).filter(m=>{const e=X[m.id]||{m:[]};return has([m.en,m.ar,e.t,e.x,e.ex,...e.m,...m.ops.flatMap(o=>[o[1],o[2]])].join(' '))});
+ const li=x=>`<li><a href="${x[0]}"><small>${one(x[2].en,x[2].ar)}: ${secName(x[2].id,x[3])}</small><span lang="ar">${esc(x[1].m)}</span>${ar()?'':`<span>${esc(x[1].t)}</span>`}</a></li>`,cut=(a,n)=>a.slice(0,n).map(li).join('')+(a.length>n?`<li><p class="note" style="padding:0 16px">Showing the first ${n} of ${a.length}. Add another word to narrow it.</p></li>`:'');
+ $('#sr').innerHTML=(Q.length?`<h2>${tw('Explained questions','مسائل مشروحة')} </h2><ul class="wk">${Q.slice(0,12).map(m=>`<li><a href="#m-${m.id}">${tw(m.en,m.ar)}</a></li>`).join('')}</ul>`:'')+(L.length?`<h2>${tw('In the matn','في المتن')}</h2><ul class="fr">${cut(L,40)}</ul>`:'')+(K.length?`<h2>${tw('In the commentary','في الشرح')}</h2><ul class="fr">${cut(K,30)}</ul>`:'')||`<p class="note">${one('Nothing matches those words. Try one word, or a different spelling.','لا توجد نتائج. جرب كلمة واحدة.')}</p>`;
+};
+}

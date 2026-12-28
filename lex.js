@@ -36,24 +36,27 @@ const body=(s)=>{const a=cut(s);return a<1?txt(s):`${txt(s.slice(0,a))}<span cla
 const head=e=>{const m=e[1].match(/^[\u0621-\u0655\u0670\u0671 ]+/);return (m&&m[0].trim())||e[0]};
 const xbtn='<button class="lx" data-close aria-label="Close">×</button>';
 function shell(w,h){box.innerHTML=`<header><b lang="ar">${esc(w)}</b><span>Lane's Lexicon</span>${para?'<button class="lcopy" data-copy>Copy text</button>':''}${xbtn}</header><div class="lbody" tabindex="0">${h}</div>`;box.hidden=back.hidden=false}
+// the meaning in this book, for the common words of the matn: terms.json, written for this site
+let TM=null;const term=async w=>{if(!TM)try{TM=await (await fetch('terms.json?v='+VERL)).json()}catch(e){return ''}w=bare(w);
+ for(const x of [w,w.replace(/^[وف]/,''),w.replace(/^[وف]?(ال|بال|كال)/,''),w.replace(/^[وف]?لل/,''),w.replace(/^[وف]?[بلك]/,'')])if(x.length>1&&TM[x])return TM[x];return ''};
 async function look(w,pick=0){
  const me=last={};shell(w,'<p class="ln">Looking it up…</p>');
- let I,h='';
- try{I=await load('words')}catch(e){if(last===me)shell(w,'<p class="ln">The lexicon could not be loaded. Check your internet connection and try again.</p>');return}
+ let I,h='';const tm=pick?'':await term(w),top=tm?`<div class="tm"><small>Meaning in this book</small><p>${esc(tm)}</p></div><h5>Lane's Lexicon</h5>`:'';if(last!==me)return;
+ try{I=await load('words')}catch(e){if(last===me)shell(w,top+'<p class="ln">The lexicon could not be loaded. Check your internet connection and try again.</p>');return}
  const k=bare(w),v=I.words[k]||I.words[k.replace(/^(و|ف)/,'')];
  if(!v||!v.length)h='<p class="ln">No entry was found for this word in this copy of Lane\'s Lexicon.</p>';
  else if(typeof v[0]==='number')h=`<p class="lg">${esc(I.notes[v[0]])}</p><p class="ln">This is a name or a small grammar word, so this short note is given in place of a Lane entry.</p>`;
  else{
   const [ri,ei,ap]=v[pick],root=I.roots[ri];let E;
-  try{E=(await load(I.file[ri]))[root]}catch(e){if(last===me)shell(w,'<p class="ln">This entry could not be loaded. Check your internet connection and try again.</p>');return}
+  try{E=(await load(I.file[ri]))[root]}catch(e){if(last===me)shell(w,top+'<p class="ln">This entry could not be loaded. Check your internet connection and try again.</p>');return}
   const e=E[ei],own=OWN[root+'#'+ei],g=own||(/\[Hence,\]|\b(say|means)\b/.test(e[1].split('<i>')[0].slice(0,400))?'':gist(e[1]));
   const alt=v.map((x,i)=>i===pick?'':`<button data-alt="${i}"><span lang="ar">${[...I.roots[x[0]]].join(' ')}</span></button>`).join('');
-  h=`<p class="lr">Root <b lang="ar">${[...root].join(' ')}</b>${alt?` <span class="la2">or perhaps ${alt}</span>`:''}</p>${g?`<p class="lg">${esc(g)}${own?' <small>(short note, not from Lane)</small>':''}</p>`:''}`+
+  h=`<p class="lr">Root <b lang="ar">${[...root].join(' ')}</b>${alt?` <span class="la2">or perhaps ${alt}</span>`:''}</p>${g&&!tm?`<p class="lg">${esc(g)}${own?' <small>(short note, not from Lane)</small>':''}</p>`:''}`+
    `<article class="le"><h4 lang="ar">${esc(head(e))}</h4>${ap?'<p class="ln">Lane has no separate heading for this form, so this is the entry for the verb it comes from.</p>':''}<p>${body(e[1])}</p></article>`+
    (E.length>1?`<h5>Other words from this root</h5>${E.map((o,i)=>i===ei?'':`<details class="lo" data-i="${i}"><summary><span lang="ar">${esc(head(o).slice(0,46))}</span><small>${esc(gist(o[1]).slice(0,70))}</small></summary><p></p></details>`).join('')}`:'');
   box._E=E;
  }
- if(last!==me)return;shell(w,h);box._w=w;const b=box.querySelector('.lbody');b.focus({preventScroll:true});
+ if(last!==me)return;shell(w,top+h);box._w=w;const b=box.querySelector('.lbody');b.focus({preventScroll:true});
 }
 const shut=()=>{last=null;box.hidden=back.hidden=mark.hidden=true;box.innerHTML='';if(from&&from.focus)from.focus({preventScroll:true})};
 let from=null;
@@ -79,6 +82,9 @@ document.addEventListener('pointermove',e=>{if(tm&&Math.hypot(e.clientX-sx,e.cli
 for(const t of ['pointerup','pointercancel','scroll'])document.addEventListener(t,drop,true);
 // the press that opened the lexicon must not also follow a link, or close the lexicon again
 document.addEventListener('click',e=>{if(held&&e.detail){e.preventDefault();e.stopImmediatePropagation()}held=0},true);
+// one tap on a word of the book opens it at once
+document.addEventListener('click',e=>{const z=e.target.closest('.mt,.shr,.kw b,.leaf article,blockquote');if(!z||e.target.closest('a,button,summary')||String(getSelection()).length)return;const f=wordAt(e.clientX,e.clientY);if(!f)return;
+ from=document.activeElement;para=(e.target.closest('p,blockquote,li')||z).innerText.trim();Object.assign(mark.style,{left:f.q.left-3+'px',top:f.q.top+'px',width:f.q.width+6+'px',height:f.q.height+'px'});mark.hidden=false;look(f.w)});
 document.addEventListener('contextmenu',e=>{if((held||tm)&&matchMedia('(pointer:coarse)').matches&&!e.target.closest('input')){e.preventDefault()}},true);
 document.addEventListener('dragstart',e=>{if(tm||held)e.preventDefault()},true);
 }
