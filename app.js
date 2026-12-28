@@ -76,6 +76,7 @@ function cells(m){
  if(miss.length)h+=`<p class="nosay"${ar()?' lang="ar"':''}>${ar()?t('nosay')+join(miss.join(''),1):t('nosay')+' '+join(miss.join(''),0)}.</p>`;
  if(st.o&&m.oth)h+=`<div class="oth"><h4>${lab('oth')}</h4>${m.oth.map(o=>`<div><b>${one(...OT[o[0]])}</b><div class="two">${ar()?'':`<p>${esc(o[1])}</p>`}${st.lang==='en'?'':`<p lang="ar">${esc(o[2])}</p>`}</div></div>`).join('')}</div>`;
  if(m.note)h+=`<div class="pref"><h4>${both('note')}</h4>${ar()?'':`<p>${esc(m.note[0])}</p>`}${st.lang==='en'?'':`<p lang="ar">${esc(m.note[1])}</p>`}</div>`;
+ if(window.whyDet)h+=whyDet(m);
  return h+`<div class="iss">${st.q?`<blockquote lang="ar">${esc(m.q)}</blockquote>`:''}${refs(m.k,m.a,m.z,m.b)}</div>`;
 }
 function masala(m){
