@@ -406,3 +406,4 @@ main:focus-visible{outline:0}
 .mk li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.mk li a [lang=ar]{line-height:1.9}.bmr{margin:0 0 10px}
 @media (max-width:640px){.mk li{grid-template-columns:1fr}.mk li .btn{justify-self:start}.con.cgo{grid-template-columns:1fr}.con.cgo .cta{justify-self:start}}
 .fr.mk{margin-top:18px}
+.all4{margin:12px 0 0}

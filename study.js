@@ -88,10 +88,12 @@ window.homePage=()=>{
   T('#marks','t2',BMI,'My bookmarks','المحفوظات',one(marksN()?`${marksN()} saved`:'The lines you save, all in one place',marksN()?`عددها ${marksN()}`:'ما تحفظه من الأسطر في مكان واحد'))+
   T('#revise','t3',TK,'Test yourself','اختبر نفسك',one('Questions on each chapter, and what to revise','أسئلة على كل كتاب وما يحتاج إلى مراجعة'))+
   T('#book','t4',BK,'Read the book','اقرأ الكتاب',one('The Arabic pages, one after another','صفحات الكتاب متتابعة'))}</div>
- ${x||marksN()?`<h2>${tw('Carry on','تابع')}</h2><div class="cons">${carry(x)}${marksCard()}</div>`:''}
+ ${x?`<h2>${tw('Carry on','تابع')}</h2><div class="cons">${carry(x)}</div>`:''}
+ <div id="hm"></div>
  <h2>${tw('Go to a chapter','اختر كتابا')}</h2><div class="cc">${chs().map(c=>`<section><h3>${icon(c.id)}<span class="nm">${tw(c.en,c.ar)}</span></h3><a href="#text-${c.id}">${svg(TXT)}<span class="nm">${one('Text','النص')}</span>${pb(known(c.id),lines(c),'lines known')}</a><a href="#t-${c.id}">${svg(TK)}<span class="nm">${one('Test','اختبار')}</span>${svg(CHV,'ic fl')}</a></section>`).join('')}</div>
  <div class="hero im"><div id="inst" hidden></div></div><p id="visits" hidden></p>`;
  onSearch();if(window.drawInst)drawInst();if(window.drawVisits)drawVisits();
+ const K=marked();if(K.length)markItems(K.slice(0,4)).then(L=>{const b=$('#hm');if(b)b.innerHTML=`<h2>${tw('My bookmarks','المحفوظات')}</h2><ul class="fr">${L}</ul><p class="all4"><a class="btn" href="#marks">${svg(BMI)}&nbsp; ${one(K.length>4?`See all ${K.length} bookmarks`:'Open my bookmarks',K.length>4?`جميع المحفوظات (${K.length})`:'المحفوظات')}</a></p>`},()=>{});
 };
 const cr=(...a)=>`<nav class="cr" aria-label="${ar()?'موضعك':'Where you are'}">${a.map(x=>x[1]?`<a href="${x[1]}">${x[0]}</a>`:`<span>${x[0]}</span>`).join('')}</nav>`;
 const HO=()=>[one('Home','الرئيسية'),'#home'],TX=()=>[one('Text','النص'),'#text'];
@@ -137,15 +139,14 @@ const marksCard=()=>marksN()?`<a class="con" href="#marks"><small>${one('Saved b
 // as the page moves, remember the line that is being read
 let trk=null;
 const track=(cid,i)=>{if(trk)removeEventListener('scroll',trk);let w=0;trk=()=>{if(w)return;w=setTimeout(()=>{w=0;const h=location.hash;if(h!==`#x-${cid}-${i}`&&!h.startsWith(`#x-${cid}-${i}-`))return;const L=[...document.querySelectorAll('.un[id]')];let j=0;L.forEach((a,n)=>{if(a.getBoundingClientRect().top<innerHeight*.45)j=n});if(innerHeight+scrollY>=document.documentElement.scrollHeight-6)j=L.length-1;place(`x-${cid}-${i}-${j}`)},250)};addEventListener('scroll',trk,{passive:true})};
+const marked=()=>(marksN(),Object.keys(BM)).sort((a,b)=>BM[b]-BM[a]);
+const markItems=async(K,rm)=>{const A={};await Promise.all([...new Set(K.map(k=>k.split('-')[1]))].filter(chOf).map(async c=>{A[c]=await get(`text/${c}.json`)}));
+ return K.map(k=>{const p=spot('x-'+k.slice(2)),u=p&&A[p.c.id][p.i].u[p.j];return u?`<li><a href="#x-${k.slice(2)}"><small>${spotName(p)}</small><span lang="ar">${esc(u.m)}</span>${ar()?'':`<span>${hl(u.t)}</span>`}</a>${rm?`<button class="btn" data-bm="${k}">${one('Remove','حذف')}</button>`:''}</li>`:''}).join('')};
 window.marksPage=async keep=>{
- drawNav('marks');const y=scrollY,K=(marksN(),Object.keys(BM)).sort((a,b)=>BM[b]-BM[a]),top=cr(HO(),[one('My bookmarks','المحفوظات')])+banner(svg(BMI),'My bookmarks','المحفوظات',one('The lines you saved. They are kept in this browser only.','ما حفظته من الأسطر. تبقى في هذا المتصفح فقط.'));
+ drawNav('marks');const y=scrollY,K=marked(),top=cr(HO(),[one('My bookmarks','المحفوظات')])+banner(svg(BMI),'My bookmarks','المحفوظات',one('The lines you saved. They are kept in this browser only.','ما حفظته من الأسطر. تبقى في هذا المتصفح فقط.'));
  if(!K.length){main.innerHTML=top+`<p class="note">${one('Nothing saved yet. Press “Bookmark” on any line of the text and it will be listed here.','لا شيء بعد. اضغط «احفظ الموضع» عند أي سطر.')}</p><p><a class="btn" href="#text">${svg(TXT)}&nbsp; ${one('Go to the text','إلى النص')}</a></p>`;return}
- const need=[...new Set(K.map(k=>k.split('-')[1]))].filter(chOf),A={};
- try{await Promise.all(need.map(async c=>{A[c]=await get(`text/${c}.json`)}))}catch(e){main.innerHTML=top+`<p class="note">${t('fail')}</p>`;return}
- if(location.hash!=='#marks')return;
- main.innerHTML=top+`<ul class="fr mk">${K.map(k=>{const a=k.split('-');let h;
-  {const p=spot('x-'+k.slice(2)),u=p&&A[a[1]]&&A[a[1]][p.i].u[p.j];if(!u)return '';h=`<a href="#x-${k.slice(2)}"><small>${spotName(p)}</small><span lang="ar">${esc(u.m)}</span>${ar()?'':`<span>${hl(u.t)}</span>`}</a>`}
-  return `<li>${h}<button class="btn" data-bm="${k}">${one('Remove','حذف')}</button></li>`}).join('')}</ul>`;
+ let L;try{L=await markItems(K,1)}catch(e){main.innerHTML=top+`<p class="note">${t('fail')}</p>`;return}
+ if(location.hash!=='#marks')return;main.innerHTML=top+`<ul class="fr mk">${L}</ul>`;
  if(keep)scrollTo(0,y);
 };
 // one line of the text explained: the matn, an explanation, an example in pictures, and who differs
