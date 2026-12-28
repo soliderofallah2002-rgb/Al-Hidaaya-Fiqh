@@ -398,3 +398,11 @@ main:focus-visible{outline:0}
 /* One line of the text explained */
 .un.in{border:0;padding:0;margin:14px 0 0;background:none}.un.in details{margin:0}.ls>.tc>.sy:last-child{margin-bottom:4px}
 @media (max-width:640px){.cr{font-size:.92rem}}
+
+/* Carry on from the same line, and bookmarks */
+.cons.top{margin:16px 0 18px}.con.cgo{grid-template-columns:1fr auto;background:#fff6d2}.con.cgo .cta{padding:9px 18px}.con b svg{width:20px;height:20px;vertical-align:-4px;color:var(--rub)}.con b{line-height:1.45}
+.here{margin:-4px 2px 12px}.here a{color:var(--rub);font-weight:600;display:inline-block;padding:8px 0}.sx a.was{background:#fff6d2}
+.bm[aria-pressed=true]{background:#fff0b3;border-color:#d99a10;color:#5b4300}.bm[aria-pressed=true] svg path{fill:#ffc93c}
+.mk li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.mk li a [lang=ar]{line-height:1.9}.bmr{margin:0 0 10px}
+@media (max-width:640px){.mk li{grid-template-columns:1fr}.mk li .btn{justify-self:start}.con.cgo{grid-template-columns:1fr}.con.cgo .cta{justify-self:start}}
+.fr.mk{margin-top:18px}

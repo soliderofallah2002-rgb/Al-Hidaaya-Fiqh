@@ -56,7 +56,7 @@ function drawNav(cur){
  document.body.dataset.page=cur||'home';document.body.dataset.view=h[1]==='-'?h[0]:'';
  const tabs=TABS.map(x=>`<a class="ct" href="${x[1]}"${x[0]===w?' aria-current="page"':''}>${svg(x[2])}${one(x[3],x[4])}</a>`).join('');$('#tabs').innerHTML=tabs;
  nav.innerHTML=`<div class="nh"><b>${ar()?'القائمة':'Menu'}</b><button data-shut aria-label="${ar()?'إغلاق القائمة':'Close the menu'}">${svg('M6 6l12 12M18 6L6 18')}</button></div><div class="main4">${tabs}</div><h2>${one('Chapters','الكتب')}</h2>`+PART[0][2].split(' ').map(chOf).map(c=>{const n=mains(c),d=done(n);return `<a href="#c-${c.id}"${at(c.id)}>${icon(c.id)}${one(c.en,c.ar)}<small>${d===n.length?'✓':d?`${d}/${n.length}`:n.length}</small></a>`}).join('')+
- `<a class="ab" href="#book"${at('book')}>${svg(BK)}${one('Read page by page','صفحات الكتاب')}</a><a href="#about"${at('about')}>${svg(INF)}${lab('about')}</a>`;
+ `<a class="ab" href="#marks"${at('marks')}>${svg('M7 4h10v16l-5-4-5 4z')}${one('My bookmarks','المحفوظات')}<small class="mkn">${window.marksN&&marksN()||''}</small></a><a href="#book"${at('book')}>${svg(BK)}${one('Read page by page','صفحات الكتاب')}</a><a href="#about"${at('about')}>${svg(INF)}${lab('about')}</a>`;
  const o=$('a:not(.ct)[aria-current]',nav);if(o&&nav.scrollHeight>nav.clientHeight)nav.scrollTop=Math.max(0,o.offsetTop-nav.clientHeight/2);
 }
 const banner=(i,en,a,sub)=>`<div class="ban"><span class="med">${i}</span><div><h1>${tw(en,a)}</h1>${sub?`<p>${sub}</p>`:''}</div></div>`;
@@ -124,7 +124,7 @@ function issue(m){
  const tick=()=>{if(RD.r[top])return;RD.r[top]=1;keepRead();const x=$('.cd.cur');if(x)x.outerHTML=chip(s,1)};
  rt=setTimeout(()=>{if(location.hash==='#m-'+m.id)tick()},4000);
  main.innerHTML=crumbs(c,b)+`<div class="steps" role="group" aria-label="${ar()?'المسائل':'Issues in this chapter'}">${c.babs.map((x,k)=>`<span class="gp${k===s.b?' in':''}">${S.filter(z=>z.b===k).map(z=>`<a href="#m-${z.id}" title="${esc(ar()?M[z.id].ar:M[z.id].en)}"${z===s?' aria-current="step"':''}>${chip(z,z===s)}</a>`).join('')}</span>`).join('')}</div>`+
- lesson(m,`<div class="mas in">${cells(m)}</div>`)+(m.p?`<p class="und">${t('under')} <a href="#m-${m.p}">${one(M[m.p].en,M[m.p].ar)}</a></p>`:'')+(m.s?`<h2>${tw('Linked questions','مسائل فرعية')}</h2><ul class="wk">${m.s.map(z=>`<li><a href="#m-${z}">${tw(M[z].en,M[z].ar)}</a></li>`).join('')}</ul>`:'')+`<div class="foot"><div><a class="btn bk2" href="${pv?'#m-'+pv:'#c-'+c.id}">${svg(CHV,'ic fl rv')}${one('Back','السابق')}</a><span class="mid"><b><bdi>${s.code}</bdi></b> <small>${one(b.en,b.ar)}</small></span><a class="cta" id="nx" href="${nx?'#m-'+nx:'#t-'+c.id}">${nx?one('Next','التالي'):one('Test yourself','اختبر نفسك')}${svg(CHV,'ic fl')}</a></div></div>`;
+ `<div class="bar ua bmr">${bmBtn('m-'+m.id)}</div>`+lesson(m,`<div class="mas in">${cells(m)}</div>`)+(m.p?`<p class="und">${t('under')} <a href="#m-${m.p}">${one(M[m.p].en,M[m.p].ar)}</a></p>`:'')+(m.s?`<h2>${tw('Linked questions','مسائل فرعية')}</h2><ul class="wk">${m.s.map(z=>`<li><a href="#m-${z}">${tw(M[z].en,M[z].ar)}</a></li>`).join('')}</ul>`:'')+`<div class="foot"><div><a class="btn bk2" href="${pv?'#m-'+pv:'#c-'+c.id}">${svg(CHV,'ic fl rv')}${one('Back','السابق')}</a><span class="mid"><b><bdi>${s.code}</bdi></b> <small>${one(b.en,b.ar)}</small></span><a class="cta" id="nx" href="${nx?'#m-'+nx:'#t-'+c.id}">${nx?one('Next','التالي'):one('Test yourself','اختبر نفسك')}${svg(CHV,'ic fl')}</a></div></div>`;
  $('#nx').onclick=tick;const sb=$('.steps'),cu=$('.steps [aria-current]');if(cu)sb.scrollLeft+=cu.getBoundingClientRect().left-sb.getBoundingClientRect().left-sb.clientWidth/2+20;
 }
 let tab='step';
@@ -148,6 +148,7 @@ async function rulings(c,b){
 function book(){
  drawNav('book');
  main.innerHTML=banner(svg(BK),'Al-Hidayah','الهداية شرح بداية المبتدي')+`<div class="note" style="margin-top:18px">${ar()?'':"<p>By Burhan al-Din al-Marghinani (d. 593 AH), his commentary on his own matn, Bidayat al-Mubtadi. The full Arabic text of the chapters on prayer, zakah and sales is here.</p>"}${st.lang==='en'?'':'<p lang="ar">تأليف برهان الدين علي بن أبي بكر المرغيناني (ت 593هـ)، شرح فيه متنه «بداية المبتدي». وهنا النص الكامل لكتاب الصلاة وكتاب الزكاة وكتاب البيوع.</p>'}</div>
+ ${RD.bp!==undefined&&IN(RD.bp)?`<div class="cons" style="margin-top:14px"><a class="con cgo" href="#p-${RD.bp}"><small>${one('Carry on reading where you left off','تابع من حيث توقفت')}</small><b>${ar()?'الهداية':'Al-Hidayah'} <bdi>${D.pg[RD.bp].join('/')}</bdi></b><span class="cta">${one('Carry on','متابعة')}${svg(CHV,'ic fl')}</span></a></div>`:''}
  <form class="bar" id="bs"><input class="fld" lang="ar" style="flex:1 1 200px;width:auto;min-width:0" name="w" aria-label="${t('inbook')}" placeholder="${t('inbook')}"><button class="btn">${t('go')}</button></form><div id="res"></div>
  <div class="toc X">${PART.map(p=>`<section><h3>${tw(p[0],p[1])}</h3><ol style="max-height:none">${p[2].split(' ').map(i=>CH.find(c=>c.id===i)).map(c=>`<li><a href="#p-${c.rg[0]}">${tw(c.en,c.ar)}<small>${D.pg[c.rg[0]].join('/')}</small></a></li>`).join('')}</ol></section>`).join('')}</div>`;
  $('#bs').onsubmit=e=>{e.preventDefault();inside(new FormData(e.target).get('w'),$('#res'))};
@@ -175,7 +176,7 @@ async function openPage(k,s,e){
  if(reader.hidden)lastFocus=document.activeElement;const want=location.hash;let pg;
  try{pg=(await get(`book/${Math.floor(k/D.chunk)}.json`))[k%D.chunk]}catch(x){pg=null}
  if(location.hash!==want)return;
- reader.hidden=false;reader.style.setProperty('--fs',st.fs||0);document.body.style.overflow='hidden';
+ RD.bp=k;keepRead();reader.hidden=false;reader.style.setProperty('--fs',st.fs||0);document.body.style.overflow='hidden';
  const [v,p]=D.pg[k],b=D.bu[k];let body='',o=0;
  if(pg)body=pg[2].map((x,j)=>{const hd=x[0]==='\u0001',y=hd?x.slice(1):x,a=o;o+=y.length+1;
    const cut=new Set([0,y.length]),R=pg[3].filter(r=>r[0]===j),q=[Math.max(0,s-a),Math.min(y.length,e-a)],hl=s>=0&&q[1]>q[0]&&s<a+y.length;
@@ -210,6 +211,7 @@ function route(keep){
  else if(h.startsWith('c-'))chapter(h.slice(2));
  else if(h.startsWith('t-'))testPage(h.slice(2),keep);
  else if(h==='revise')revisePage();
+ else if(h==='marks')marksPage();
  else ({contents,book,about}[h]||home)();
  scrollTo(0,keep?y:0);
 }

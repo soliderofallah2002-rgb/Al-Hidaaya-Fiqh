@@ -80,7 +80,7 @@ const form=v=>`<form class="hs" id="hs" role="search"><input type="search" name=
 const onSearch=()=>{$('#hs').onsubmit=e=>{e.preventDefault();const q=new FormData(e.target).get('q').trim();if(q.length>1){const h='#s-'+encodeURIComponent(q);location.hash===h?route():location.hash=h}}};
 const TXT='M5 4h14v16H5zM9 9h6M9 13h6',PICI='M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01',TK='M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h10';
 window.homePage=()=>{
- drawNav('');const q=RD.at&&M[RD.at],x=RD.tx&&RD.tx.split('-');
+ drawNav('');const q=RD.at&&M[RD.at],x=last();
  const T=(h,k,i,a,b,z)=>`<a class="tile ${k}" href="${h}"><span class="ti">${svg(i)}</span><b>${one(a,b)}</b><span>${z}</span></a>`;
  main.innerHTML=`<div class="hero h3"><h1><span lang="ar">موسوعة الفقه الحنفي</span>${ar()?'':'<span>Study and revise al-Hidayah: Prayer, Zakah and Sales</span>'}</h1>${form()}</div>
  <h2>${tw('What do you want to do?','ماذا تريد أن تفعل؟')}</h2><div class="tiles">${
@@ -88,7 +88,7 @@ window.homePage=()=>{
   T('#learn','t2',PICI,'Explained with pictures','المسائل مشروحة بالصور',one('Each question: matn, explanation and an example','لكل مسألة متنها وشرحها ومثالها'))+
   T('#revise','t3',TK,'Test yourself','اختبر نفسك',one('Questions on each chapter, and what to revise','أسئلة على كل كتاب وما يحتاج إلى مراجعة'))+
   T('#book','t4',BK,'Read the book','اقرأ الكتاب',one('The Arabic pages, one after another','صفحات الكتاب متتابعة'))}</div>
- ${q||x?`<h2>${tw('Carry on','تابع')}</h2><div class="cons">${x?`<a class="con" href="#x-${RD.tx}"><small>${one('The text','النص')}</small><b>${one(chOf(x[0]).en,chOf(x[0]).ar)}: ${secName(x[0],x[1])}</b>${svg(CHV,'ic fl')}</a>`:''}${q?`<a class="con" href="#m-${q.id}"><small>${one('Explained with pictures','مسألة مشروحة')}</small><b>${one(q.en,q.ar)}</b>${svg(CHV,'ic fl')}</a>`:''}</div>`:''}
+ ${q||x||marksN()?`<h2>${tw('Carry on','تابع')}</h2><div class="cons">${carry(x)}${q?`<a class="con" href="#m-${q.id}"><small>${one('Explained with pictures','مسألة مشروحة')}</small><b>${one(q.en,q.ar)}</b>${svg(CHV,'ic fl')}</a>`:''}${marksCard()}</div>`:''}
  <h2>${tw('Go to a chapter','اختر كتابا')}</h2><div class="cc">${chs().map(c=>`<section><h3>${icon(c.id)}<span class="nm">${tw(c.en,c.ar)}</span></h3><a href="#text-${c.id}">${svg(TXT)}<span class="nm">${one('Text','النص')}</span>${pb(known(c.id),lines(c),'lines known')}</a><a href="#c-${c.id}">${svg(PICI)}<span class="nm">${one('Explained','مشروح')}</span>${bar(mains(c))}</a><a href="#t-${c.id}">${svg(TK)}<span class="nm">${one('Test','اختبار')}</span>${svg(CHV,'ic fl')}</a></section>`).join('')}</div>
  <div class="hero im"><div id="inst" hidden></div></div><p id="visits" hidden></p>`;
  onSearch();if(window.drawInst)drawInst();if(window.drawVisits)drawVisits();
@@ -97,20 +97,20 @@ const cr=(...a)=>`<nav class="cr" aria-label="${ar()?'موضعك':'Where you are
 const HO=()=>[one('Home','الرئيسية'),'#home'],TX=()=>[one('Text','النص'),'#text'];
 // the text: chapters and their sections
 window.textPage=id=>{
- drawNav('text');const C=id?[chOf(id)].filter(Boolean):chs();
- main.innerHTML=cr(HO(),id&&C[0]?TX():[one('Text','النص')],...(id&&C[0]?[[one(C[0].en,C[0].ar)]]:[]))+banner(svg(TXT),'Study the text','ادرس النص',one('Every line of the matn with its translation, and the whole Arabic commentary under it','كل سطر من المتن وتحته الشرح كاملا'))+form()+
- C.map(c=>`<h2>${tw(c.en,c.ar)}</h2><div class="sx">${D.sec[c.id].map((s,i)=>{const k=known(c.id,i);return `<a href="#x-${c.id}-${i}"><span class="nb">${k===s[2]?'✓':i+1}</span><span class="nm">${tw(s[0],s[1])}</span>${pb(k,s[2],'lines known')}</a>`}).join('')}</div>`).join('')+`<p style="margin-top:24px"><a class="btn" href="#book">${svg(BK)}&nbsp; ${one('Read it page by page instead','اقرأه صفحة صفحة')}</a></p>`;
+ drawNav('text');const C=id?[chOf(id)].filter(Boolean):chs(),L0=id&&C[0]?spot((RD.tc||{})[id]):last(),pl=c=>spot((RD.tc||{})[c.id]);
+ main.innerHTML=cr(HO(),id&&C[0]?TX():[one('Text','النص')],...(id&&C[0]?[[one(C[0].en,C[0].ar)]]:[]))+banner(svg(TXT),'Study the text','ادرس النص',one('Every line of the matn with its translation, and the whole commentary under it','كل سطر من المتن وتحته الشرح كاملا'))+(L0||marksN()?`<div class="cons top">${carry(L0)}${marksCard()}</div>`:'')+form()+
+ C.map(c=>`<h2>${tw(c.en,c.ar)}</h2>${!id&&pl(c)&&(!L0||pl(c).h!==L0.h)?`<p class="here"><a href="#${pl(c).h}">${one('Carry on in this chapter','تابع في هذا الكتاب')}: ${one(pl(c).s[0],pl(c).s[1])}, ${one(`line ${pl(c).j+1}`,`السطر ${pl(c).j+1}`)}</a></p>`:''}<div class="sx">${D.sec[c.id].map((s,i)=>{const k=known(c.id,i);return `<a href="#x-${c.id}-${i}"${pl(c)&&pl(c).i===i?' class="was"':''}><span class="nb">${k===s[2]?'✓':i+1}</span><span class="nm">${tw(s[0],s[1])}</span>${pb(k,s[2],'lines known')}</a>`}).join('')}</div>`).join('')+`<p style="margin-top:24px"><a class="btn" href="#book">${svg(BK)}&nbsp; ${one('Read it page by page instead','اقرأه صفحة صفحة')}</a></p>`;
  onSearch();
 };
 window.sectionPage=async(cid,i,at,keep)=>{
  const c=chOf(cid),sc=c&&D.sec[cid][i];if(!sc)return textPage();drawNav('text');document.body.dataset.view='x';const h=location.hash;
  let S;try{S=await get(`text/${cid}.json`)}catch(e){main.innerHTML=`<p class="note">${t('fail')}</p>`;return}
- if(location.hash!==h)return;const s=S[i],Z=D.sec[cid];RD.k=RD.k||{};RD.tx=cid+'-'+i;keepRead();
+ if(location.hash!==h)return;const s=S[i],Z=D.sec[cid];RD.k=RD.k||{};const was=spot((RD.tc||{})[cid]),stop=!keep&&!(at>=0)&&was&&was.i===i&&was.j>0?was:null;if(!keep){if(at>=0)place(`x-${cid}-${i}-${at}`);else if(stop)place(stop.h);else place(`x-${cid}-${i}-0`)}track(cid,i);
  const O=chs(),ci=O.indexOf(c),lnk=(x,n)=>`#x-${x.id}-${n}`,pv=i?lnk(c,i-1):ci?lnk(O[ci-1],D.sec[O[ci-1].id].length-1):'#text',nx=i+1<Z.length?lnk(c,i+1):ci+1<O.length?lnk(O[ci+1],0):'#text';
  main.innerHTML=cr(HO(),TX(),[one(c.en,c.ar),'#text-'+cid],[one(sc[0],sc[1])])+`<div class="ban"><span class="med">${icon(cid)}</span><div><h1>${tw(sc[0],sc[1])}</h1><p id="kn"></p></div></div>
- <div class="bar">${ar()?'':`<button class="btn" data-x="hide" aria-pressed="${hide}">${hide?'Show the translations':'Hide the translations and test myself'}</button>`}<button class="btn" data-x="all" aria-pressed="${allC}">${one(allC?'Close the commentary':'Open all the commentary',allC?'إغلاق الشرح':'فتح جميع الشرح')}</button></div><p class="hint">${one('Tap any Arabic word for its meaning in the dictionary.','اضغط على أي كلمة لترى معناها في المعجم.')}</p>`+
+ <div class="bar">${ar()?'':`<button class="btn" data-x="hide" aria-pressed="${hide}">${hide?'Show the translations':'Hide the translations and test myself'}</button>`}<button class="btn" data-x="all" aria-pressed="${allC}">${one(allC?'Close the commentary':'Open all the commentary',allC?'إغلاق الشرح':'فتح جميع الشرح')}</button></div>${stop?`<div class="cons">${carry(stop)}</div>`:''}<p class="hint">${one('Tap any Arabic word for its meaning in the dictionary.','اضغط على أي كلمة لترى معناها في المعجم.')}</p>`+
  (plain(s.p).replace(/[^\u0621-\u064a]/g,'').length>24?`<div class="un pre"><div>${sharh(s.p)}</div></div>`:'')+
- s.u.map((u,j)=>{const k=`${cid}-${i}-${j}`,ok=RD.k[k];return `<article class="un${ok?' ok':''}" id="u${j}"><span class="nb">${j+1}</span><div>${mt(u.m)}${ar()?'':`<p class="tr"${hide?' hidden':''}>${hl(u.t)}</p>${hide?'<button class="btn rv2" data-x="one">Show the translation</button>':''}`}${u.c?`<details class="sd"${allC||at===j?' open':''}><summary>${one(isP(u.c)?'Commentary (sharh) in Arabic and English':'Commentary (sharh)','الشرح')}</summary>${sharh(u.c)}</details>`:''}${(u.q||[]).map(q=>whyDet(M[q],1)).join('')}<div class="ua">${xpl(cid,i,j,u)}<button class="btn kn" data-k="${k}" aria-pressed="${!!ok}">${one(ok?'✓ I know this':'I know this',ok?'✓ حفظته':'حفظته')}</button><a class="pgl" href="#p-${u.r.join('-')}">${ar()?'الهداية':'Page'} <bdi>${D.pg[u.r[0]].join('/')}</bdi></a></div></div></article>`}).join('')+
+ s.u.map((u,j)=>{const k=`${cid}-${i}-${j}`,ok=RD.k[k];return `<article class="un${ok?' ok':''}" id="u${j}"><span class="nb">${j+1}</span><div>${mt(u.m)}${ar()?'':`<p class="tr"${hide?' hidden':''}>${hl(u.t)}</p>${hide?'<button class="btn rv2" data-x="one">Show the translation</button>':''}`}${u.c?`<details class="sd"${allC||at===j?' open':''}><summary>${one(isP(u.c)?'Commentary (sharh) in Arabic and English':'Commentary (sharh)','الشرح')}</summary>${sharh(u.c)}</details>`:''}${(u.q||[]).map(q=>whyDet(M[q],1)).join('')}<div class="ua">${xpl(cid,i,j,u)}<button class="btn kn" data-k="${k}" aria-pressed="${!!ok}">${one(ok?'✓ I know this':'I know this',ok?'✓ حفظته':'حفظته')}</button>${bmBtn('x-'+k)}<a class="pgl" href="#p-${u.r.join('-')}">${ar()?'الهداية':'Page'} <bdi>${D.pg[u.r[0]].join('/')}</bdi></a></div></div></article>`}).join('')+
  (ar()?'':'<p class="note">The translations were written by an AI (Claude) and no scholar has checked them. A program split the text into lines, so a few start or end in the middle of a sentence.</p>')+
  `<div class="foot"><div><a class="btn bk2" href="${pv}">${svg(CHV,'ic fl rv')}${one('Back','السابق')}</a><span class="mid"><b>${i+1}/${Z.length}</b> <small>${one(c.en,c.ar)}</small></span><a class="cta" href="${nx}">${one('Next section','الباب التالي')}${svg(CHV,'ic fl')}</a></div></div>`;
  const cnt=()=>{$('#kn').innerHTML=one(`${known(cid,i)} of ${s.u.length} lines known`,`حفظت ${known(cid,i)} من ${s.u.length}`)};cnt();
@@ -119,6 +119,34 @@ window.sectionPage=async(cid,i,at,keep)=>{
   else if(b.dataset.x==='one'){b.previousElementSibling.hidden=false;b.remove()}
   else if(b.dataset.k){const k=b.dataset.k,on=!RD.k[k];if(on)RD.k[k]=1;else delete RD.k[k];keepRead();b.setAttribute('aria-pressed',on);b.innerHTML=one(on?'✓ I know this':'I know this',on?'✓ حفظته':'حفظته');b.closest('.un').classList.toggle('ok',on);cnt()}};
  const u=at>=0&&!keep&&$('#u'+at);if(u){u.classList.add('hit');u.scrollIntoView({block:'start'})}
+};
+// bookmarks, and the exact line the reader stopped at. Both are kept in this browser only
+let BM={};try{const x=JSON.parse(localStorage.getItem('hfiqh-marks'));if(x&&typeof x==='object')BM=x}catch(e){}
+const BMI='M7 4h10v16l-5-4-5 4z',bmIn=on=>`${svg(BMI)}&nbsp; ${one(on?'Bookmarked':'Bookmark',on?'في المحفوظات':'احفظ الموضع')}`;
+window.marksN=()=>Object.keys(BM).length;
+window.bmBtn=k=>`<button class="btn bm" data-bm="${k}" aria-pressed="${!!BM[k]}">${bmIn(BM[k])}</button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bm]');if(!b)return;const k=b.dataset.bm;if(BM[k])delete BM[k];else BM[k]=Date.now();try{localStorage.setItem('hfiqh-marks',JSON.stringify(BM))}catch(z){}
+ if(location.hash==='#marks')return marksPage(1);document.querySelectorAll('[data-bm]').forEach(x=>{if(x.dataset.bm===k){x.setAttribute('aria-pressed',!!BM[k]);x.innerHTML=bmIn(BM[k])}});document.querySelectorAll('.mkn').forEach(x=>x.textContent=marksN()||'')});
+const place=h=>{const a=h.split('-');RD.tp=h;RD.tx=a[1]+'-'+a[2];RD.tc=RD.tc||{};RD.tc[a[1]]=h;keepRead()};
+const spot=h=>{if(!h)return null;const a=h.split('-'),c=chOf(a[1]),s=c&&D.sec[c.id][+a[2]];return s?{h,c,s,i:+a[2],j:+a[3]||0,e:a[0]==='e'}:null};
+const last=()=>spot(RD.tp)||spot(RD.tx&&'x-'+RD.tx);
+const spotName=p=>`${one(p.c.en,p.c.ar)}: ${one(p.s[0],p.s[1])}, ${one(`line ${p.j+1}`,`السطر ${p.j+1}`)}`;
+const carry=p=>p?`<a class="con cgo" href="#${p.h}"><small>${one(p.e?'Carry on from the explanation you were reading':'Carry on reading where you left off','تابع من حيث توقفت')}</small><b>${spotName(p)}</b><span class="cta">${one('Carry on','متابعة')}${svg(CHV,'ic fl')}</span></a>`:'';
+const marksCard=()=>marksN()?`<a class="con" href="#marks"><small>${one('Saved by you','ما حفظته')}</small><b>${svg(BMI)} ${one('My bookmarks','المحفوظات')} (${marksN()})</b>${svg(CHV,'ic fl')}</a>`:'';
+// as the page moves, remember the line that is being read
+let trk=null;
+const track=(cid,i)=>{if(trk)removeEventListener('scroll',trk);let w=0;trk=()=>{if(w)return;w=setTimeout(()=>{w=0;const h=location.hash;if(h!==`#x-${cid}-${i}`&&!h.startsWith(`#x-${cid}-${i}-`))return;const L=[...document.querySelectorAll('.un[id]')];let j=0;L.forEach((a,n)=>{if(a.getBoundingClientRect().top<innerHeight*.45)j=n});if(innerHeight+scrollY>=document.documentElement.scrollHeight-6)j=L.length-1;place(`x-${cid}-${i}-${j}`)},250)};addEventListener('scroll',trk,{passive:true})};
+window.marksPage=async keep=>{
+ drawNav('marks');const y=scrollY,K=Object.keys(BM).sort((a,b)=>BM[b]-BM[a]),top=cr(HO(),[one('My bookmarks','المحفوظات')])+banner(svg(BMI),'My bookmarks','المحفوظات',one('The lines and questions you saved. They are kept in this browser only.','ما حفظته من الأسطر والمسائل. تبقى في هذا المتصفح فقط.'));
+ if(!K.length){main.innerHTML=top+`<p class="note">${one('Nothing saved yet. Press “Bookmark” on any line of the text, or on any explained question, and it will be listed here.','لا شيء بعد. اضغط «احفظ الموضع» عند أي سطر أو مسألة.')}</p><p><a class="btn" href="#text">${svg(TXT)}&nbsp; ${one('Go to the text','إلى النص')}</a></p>`;return}
+ const need=[...new Set(K.filter(k=>k[0]!=='m').map(k=>k.split('-')[1]))].filter(chOf),A={};
+ try{await Promise.all(need.map(async c=>{A[c]=await get(`text/${c}.json`)}))}catch(e){main.innerHTML=top+`<p class="note">${t('fail')}</p>`;return}
+ if(location.hash!=='#marks')return;
+ main.innerHTML=top+`<ul class="fr mk">${K.map(k=>{const a=k.split('-');let h;
+  if(a[0]==='m'){const m=M[a[1]];if(!m)return '';h=`<a href="#m-${m.id}"><small>${one('Explained question','مسألة مشروحة')}: ${one(chOf(m.ch).en,chOf(m.ch).ar)}</small>${tw(m.en,m.ar)}</a>`}
+  else{const p=spot('x-'+k.slice(2)),u=p&&A[a[1]]&&A[a[1]][p.i].u[p.j];if(!u)return '';h=`<a href="#x-${k.slice(2)}"><small>${spotName(p)}</small><span lang="ar">${esc(u.m)}</span>${ar()?'':`<span>${hl(u.t)}</span>`}</a>`}
+  return `<li>${h}<button class="btn" data-bm="${k}">${one('Remove','حذف')}</button></li>`}).join('')}</ul>`;
+ if(keep)scrollTo(0,y);
 };
 // one line of the text explained: the matn, an explanation, an example in pictures, and who differs
 const XL=['zak'];
@@ -135,9 +163,9 @@ window.linePage=async(cid,i,j)=>{
  const c=chOf(cid),sc=c&&D.sec[cid][i];if(!sc)return textPage();drawNav('text');document.body.dataset.view='x';const h=location.hash;
  let S,E,K;try{[S,E]=await Promise.all([get(`text/${cid}.json`),XL.includes(cid)?get(`lines/${cid}.json`):{}]);K=S[i].u[j]&&!ar()?await keyw(S[i].u[j].m):''}catch(e){main.innerHTML=`<p class="note">${t('fail')}</p>`;return}
  if(location.hash!==h)return;const u=S[i].u[j],e=E[`${i}-${j}`];if(!u||!e&&!u.q)return sectionPage(cid,i,-1);
- const all=S.flatMap((s,a)=>s.u.map((x,b)=>[a,b])),n=all.findIndex(x=>x[0]===i&&x[1]===j),to=x=>x?`#e-${cid}-${x[0]}-${x[1]}`:'#text-'+cid,back=`#x-${cid}-${i}-${j}`,k=`${cid}-${i}-${j}`;RD.k=RD.k||{};RD.tx=cid+'-'+i;keepRead();
+ const all=S.flatMap((s,a)=>s.u.map((x,b)=>[a,b])),n=all.findIndex(x=>x[0]===i&&x[1]===j),to=x=>x?`#e-${cid}-${x[0]}-${x[1]}`:'#text-'+cid,back=`#x-${cid}-${i}-${j}`,k=`${cid}-${i}-${j}`;RD.k=RD.k||{};place(`e-${k}`);
  const kn=()=>`<button class="btn kn" data-k="${k}" aria-pressed="${!!RD.k[k]}">${one(RD.k[k]?'✓ I know this':'I know this',RD.k[k]?'✓ حفظته':'حفظته')}</button>`;
- main.innerHTML=cr(HO(),TX(),[one(c.en,c.ar),'#text-'+cid],[one(sc[0],sc[1]),back],[one(`Line ${j+1} explained`,`شرح السطر ${j+1}`)])+`<div class="bar ua"><a class="btn" href="${back}">${svg(TXT)}&nbsp; ${one('Back to the text','العودة إلى النص')}</a>${kn()}</div>`+
+ main.innerHTML=cr(HO(),TX(),[one(c.en,c.ar),'#text-'+cid],[one(sc[0],sc[1]),back],[one(`Line ${j+1} explained`,`شرح السطر ${j+1}`)])+`<div class="bar ua"><a class="btn" href="${back}">${svg(TXT)}&nbsp; ${one('Back to the text','العودة إلى النص')}</a>${kn()}${bmBtn('x-'+k)}</div>`+
  (e?`<div class="ls">`+step(1,one('The matn','المتن'),`<div class="mts">${mt(u.m)}</div><p class="hint">${one('Tap any word for its meaning in the dictionary.','اضغط على أي كلمة لترى معناها في المعجم.')}</p><h4>Translation</h4><p class="tr">${hl(u.t)}</p>${K}`,'k1')+
   step(2,one('Explanation','الشرح'),`<p class="tr">${hl(e.x)}</p>${u.c?`<div class="un in"><div><details class="sd"><summary>${one('Commentary (sharh) in Arabic and English','الشرح')}</summary>${sharh(u.c)}</details></div></div>`:''}`,'k2')+
   step(3,one('Example','مثال'),pics(e.s),'k4')+(e.d?step(4,one('The imams who differ, and why','الأئمة المختلفون وسبب الخلاف'),views(e.d),'k3'):'')+
