@@ -205,6 +205,7 @@ function route(keep){
  else if(h==='learn')learn();
  else if(h==='text'||h.startsWith('text-'))textPage(h.slice(5));
  else if(h.startsWith('x-')){const a=h.split('-');sectionPage(a[1],+a[2],a[3]===undefined?-1:+a[3],keep)}
+ else if(h.startsWith('e-')){const a=h.split('-');linePage(a[1],+a[2],+a[3])}
  else if(h.startsWith('s-'))searchPage(decodeURIComponent(h.slice(2)));
  else if(h.startsWith('c-'))chapter(h.slice(2));
  else if(h.startsWith('t-'))testPage(h.slice(2),keep);

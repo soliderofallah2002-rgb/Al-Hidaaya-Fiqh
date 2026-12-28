@@ -110,7 +110,7 @@ window.sectionPage=async(cid,i,at,keep)=>{
  main.innerHTML=cr(HO(),TX(),[one(c.en,c.ar),'#text-'+cid],[one(sc[0],sc[1])])+`<div class="ban"><span class="med">${icon(cid)}</span><div><h1>${tw(sc[0],sc[1])}</h1><p id="kn"></p></div></div>
  <div class="bar">${ar()?'':`<button class="btn" data-x="hide" aria-pressed="${hide}">${hide?'Show the translations':'Hide the translations and test myself'}</button>`}<button class="btn" data-x="all" aria-pressed="${allC}">${one(allC?'Close the commentary':'Open all the commentary',allC?'إغلاق الشرح':'فتح جميع الشرح')}</button></div><p class="hint">${one('Tap any Arabic word for its meaning in the dictionary.','اضغط على أي كلمة لترى معناها في المعجم.')}</p>`+
  (plain(s.p).replace(/[^\u0621-\u064a]/g,'').length>24?`<div class="un pre"><div>${sharh(s.p)}</div></div>`:'')+
- s.u.map((u,j)=>{const k=`${cid}-${i}-${j}`,ok=RD.k[k];return `<article class="un${ok?' ok':''}" id="u${j}"><span class="nb">${j+1}</span><div>${mt(u.m)}${ar()?'':`<p class="tr"${hide?' hidden':''}>${hl(u.t)}</p>${hide?'<button class="btn rv2" data-x="one">Show the translation</button>':''}`}${u.c?`<details class="sd"${allC||at===j?' open':''}><summary>${one(isP(u.c)?'Commentary (sharh) in Arabic and English':'Commentary (sharh)','الشرح')}</summary>${sharh(u.c)}</details>`:''}${(u.q||[]).map(q=>whyDet(M[q],1)).join('')}<div class="ua">${(u.q||[]).map(q=>`<a class="btn ex" href="#m-${q}">${svg(PICI)}&nbsp; ${one('Explained with an example','مشروحة بمثال')}</a>`).join('')}<button class="btn kn" data-k="${k}" aria-pressed="${!!ok}">${one(ok?'✓ I know this':'I know this',ok?'✓ حفظته':'حفظته')}</button><a class="pgl" href="#p-${u.r.join('-')}">${ar()?'الهداية':'Page'} <bdi>${D.pg[u.r[0]].join('/')}</bdi></a></div></div></article>`}).join('')+
+ s.u.map((u,j)=>{const k=`${cid}-${i}-${j}`,ok=RD.k[k];return `<article class="un${ok?' ok':''}" id="u${j}"><span class="nb">${j+1}</span><div>${mt(u.m)}${ar()?'':`<p class="tr"${hide?' hidden':''}>${hl(u.t)}</p>${hide?'<button class="btn rv2" data-x="one">Show the translation</button>':''}`}${u.c?`<details class="sd"${allC||at===j?' open':''}><summary>${one(isP(u.c)?'Commentary (sharh) in Arabic and English':'Commentary (sharh)','الشرح')}</summary>${sharh(u.c)}</details>`:''}${(u.q||[]).map(q=>whyDet(M[q],1)).join('')}<div class="ua">${xpl(cid,i,j,u)}<button class="btn kn" data-k="${k}" aria-pressed="${!!ok}">${one(ok?'✓ I know this':'I know this',ok?'✓ حفظته':'حفظته')}</button><a class="pgl" href="#p-${u.r.join('-')}">${ar()?'الهداية':'Page'} <bdi>${D.pg[u.r[0]].join('/')}</bdi></a></div></div></article>`}).join('')+
  (ar()?'':'<p class="note">The translations were written by an AI (Claude) and no scholar has checked them. A program split the text into lines, so a few start or end in the middle of a sentence.</p>')+
  `<div class="foot"><div><a class="btn bk2" href="${pv}">${svg(CHV,'ic fl rv')}${one('Back','السابق')}</a><span class="mid"><b>${i+1}/${Z.length}</b> <small>${one(c.en,c.ar)}</small></span><a class="cta" href="${nx}">${one('Next section','الباب التالي')}${svg(CHV,'ic fl')}</a></div></div>`;
  const cnt=()=>{$('#kn').innerHTML=one(`${known(cid,i)} of ${s.u.length} lines known`,`حفظت ${known(cid,i)} من ${s.u.length}`)};cnt();
@@ -119,6 +119,32 @@ window.sectionPage=async(cid,i,at,keep)=>{
   else if(b.dataset.x==='one'){b.previousElementSibling.hidden=false;b.remove()}
   else if(b.dataset.k){const k=b.dataset.k,on=!RD.k[k];if(on)RD.k[k]=1;else delete RD.k[k];keepRead();b.setAttribute('aria-pressed',on);b.innerHTML=one(on?'✓ I know this':'I know this',on?'✓ حفظته':'حفظته');b.closest('.un').classList.toggle('ok',on);cnt()}};
  const u=at>=0&&!keep&&$('#u'+at);if(u){u.classList.add('hit');u.scrollIntoView({block:'start'})}
+};
+// one line of the text explained: the matn, an explanation, an example in pictures, and who differs
+const XL=['zak'];
+const xpl=(c,i,j,u)=>XL.includes(c)?`<a class="btn ex" href="#e-${c}-${i}-${j}">${svg(PICI)}&nbsp; ${one('Explain','الشرح والمثال')}</a>`:(u.q||[]).map(q=>`<a class="btn ex" href="#m-${q}">${svg(PICI)}&nbsp; ${one('Explain','الشرح والمثال')}</a>`).join('');
+const pics=L=>`<ol class="sy" style="--n:${L.length}">${L.map(x=>`<li>${pic(x[0])}<span>${esc(x[1])}</span></li>`).join('')}</ol>`;
+const views=L=>`<div class="yb"><div class="yp"><div class="yc">${L.map(v=>`<section><h5 style="${whoC(v[0])}">${tw(whoN(v[0],0),whoN(v[0],1))}</h5><div><p class="yv">${hl(v[1])}</p><p class="yw"><b>Why:</b> ${hl(v[2])}</p></div></section>`).join('')}</div></div></div>`;
+// the key words of a line, from the short meanings in terms.json
+const NOKW=new Set('إذا إذ في على من عن إلى أو أم ما لم لا هو هي ثم كان كانت يكون تكون قد كل ذلك هذا هذه غير قال وقال قالا إلا بعد قبل عند أن إن فإن وإن ولو لو الله رحمه رحمهما تعالى أبي أبو حنيفة يوسف محمد ومحمد'.split(' '));
+const keyw=async m=>{let T;try{T=await get('terms.json')}catch(e){return ''}const O=[];
+ for(const w of m.match(/[\u0621-\u0655\u0670\u0671]+/g)||[]){const p=w.replace(/[\u064b-\u0655\u0670]/g,'');if(NOKW.has(p)||NOKW.has(p.replace(/^[وف]/,'')))continue;
+  for(const x of [p,p.replace(/^[وف]/,''),p.replace(/^[وف]?(ال|بال|كال)/,''),p.replace(/^[وف]?لل/,''),p.replace(/^[وف]?[بلك]/,'')])if(x.length>2&&T[x]&&!NOKW.has(x)){if(!O.some(o=>o[1]===T[x]))O.push([w,T[x]]);break}}
+ return O.length?`<h4>Key words</h4><ul class="kw">${O.slice(0,9).map(x=>`<li><b lang="ar">${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ul>`:''};
+window.linePage=async(cid,i,j)=>{
+ const c=chOf(cid),sc=c&&D.sec[cid][i];if(!sc)return textPage();drawNav('text');document.body.dataset.view='x';const h=location.hash;
+ let S,E,K;try{[S,E]=await Promise.all([get(`text/${cid}.json`),XL.includes(cid)?get(`lines/${cid}.json`):{}]);K=S[i].u[j]&&!ar()?await keyw(S[i].u[j].m):''}catch(e){main.innerHTML=`<p class="note">${t('fail')}</p>`;return}
+ if(location.hash!==h)return;const u=S[i].u[j],e=E[`${i}-${j}`];if(!u||!e&&!u.q)return sectionPage(cid,i,-1);
+ const all=S.flatMap((s,a)=>s.u.map((x,b)=>[a,b])),n=all.findIndex(x=>x[0]===i&&x[1]===j),to=x=>x?`#e-${cid}-${x[0]}-${x[1]}`:'#text-'+cid,back=`#x-${cid}-${i}-${j}`,k=`${cid}-${i}-${j}`;RD.k=RD.k||{};RD.tx=cid+'-'+i;keepRead();
+ const kn=()=>`<button class="btn kn" data-k="${k}" aria-pressed="${!!RD.k[k]}">${one(RD.k[k]?'✓ I know this':'I know this',RD.k[k]?'✓ حفظته':'حفظته')}</button>`;
+ main.innerHTML=cr(HO(),TX(),[one(c.en,c.ar),'#text-'+cid],[one(sc[0],sc[1]),back],[one(`Line ${j+1} explained`,`شرح السطر ${j+1}`)])+`<div class="bar ua"><a class="btn" href="${back}">${svg(TXT)}&nbsp; ${one('Back to the text','العودة إلى النص')}</a>${kn()}</div>`+
+ (e?`<div class="ls">`+step(1,one('The matn','المتن'),`<div class="mts">${mt(u.m)}</div><p class="hint">${one('Tap any word for its meaning in the dictionary.','اضغط على أي كلمة لترى معناها في المعجم.')}</p><h4>Translation</h4><p class="tr">${hl(u.t)}</p>${K}`,'k1')+
+  step(2,one('Explanation','الشرح'),`<p class="tr">${hl(e.x)}</p>${u.c?`<div class="un in"><div><details class="sd"><summary>${one('Commentary (sharh) in Arabic and English','الشرح')}</summary>${sharh(u.c)}</details></div></div>`:''}`,'k2')+
+  step(3,one('Example','مثال'),pics(e.s),'k4')+(e.d?step(4,one('The imams who differ, and why','الأئمة المختلفون وسبب الخلاف'),views(e.d),'k3'):'')+
+  `<p class="note">The translation, the explanation, the example and the reasons were written by an AI (Claude) from al-Hidayah. No scholar has checked them, so check them with your teacher before an exam.</p></div>`
+ :u.q.map(q=>lesson(M[q],'')).join(''))+
+ `<div class="foot"><div><a class="btn bk2" href="${to(all[n-1])}">${svg(CHV,'ic fl rv')}${one('Back','السابق')}</a><span class="mid"><b>${j+1}/${S[i].u.length}</b> <small>${one(sc[0],sc[1])}</small></span><a class="cta" href="${to(all[n+1])}">${one('Next line','السطر التالي')}${svg(CHV,'ic fl')}</a></div></div>`;
+ main.onx=b=>{if(b.dataset.x==='one'){b.previousElementSibling.hidden=false;b.remove()}else if(b.dataset.k){if(RD.k[k])delete RD.k[k];else RD.k[k]=1;keepRead();b.outerHTML=kn()}};
 };
 main.addEventListener('click',e=>{const b=e.target.closest('[data-x],[data-k].kn');if(b&&main.onx)main.onx(b)});
 // search: the matn, its translation, the commentary and the questions
