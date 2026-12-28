@@ -17,6 +17,9 @@ Press and hold any Arabic word to read it in Edward Lane's Arabic-English Lexico
 ## Offline use
 "Install to use offline" on the home screen saves every file on the device (`inst.js`, `sw.js`). `files.json` lists the files and must be rebuilt after any change: run `python3 build.py`.
 
+## Finding your way round
+Four places: Learn, Find, Test and The book. Learn goes subject, chapter, section, issue. Issues are numbered 1A, 1B, 2A, with Back and Next, and a tick once read. What has been read is kept in the reader's browser only.
+
 ## Tests
 Each chapter has a self test (`test.js`, wrong choices in `quiz.json`). The record of issues to revise is kept in the student's browser only.
 

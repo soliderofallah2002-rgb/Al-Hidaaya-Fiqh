@@ -18,8 +18,6 @@ const ttl=ch=>ch==='weak'?['Your weak issues','مسائل تحتاج إلى مر
 window.testBar=c=>{const L=ids(c),w=weak(L).length,g=good(L).length,r=R.c[c.id];
  return `<div class="tbar"><a class="cta" href="#t-${c.id}">${svg(TK)}${O('Test yourself','اختبر نفسك')}</a>${w||g?`<p>${r?O(`Last test: ${r[0]} of ${r[1]}`,`آخر اختبار: ${r[0]} من ${r[1]}`)+' ':''}<a href="#t-${c.id}">${w?O(`${w} to revise`,`للمراجعة: ${w}`):O(`${g} of ${L.length} known`,`المتقن: ${g} من ${L.length}`)}</a></p>`:''}</div>`};
 window.testLink=c=>`<a class="go" href="#t-${c.id}">${O('Test this chapter','اختبر نفسك في هذا الكتاب')}</a>`;
-window.testNav=at=>`<a class="ct" href="#revise"${at}>${svg(TK)}${O('My revision','مراجعتي')}</a>`;
-window.testCta=()=>` <a class="cta" href="#revise">${svg(TK)}${O('Test and revise','الاختبار والمراجعة')}</a>`;
 
 const strip=L=>{const g=good(L).length,w=weak(L).length,n=L.length;return `<span class="strip" aria-hidden="true"><i class="g" style="width:${g/n*100}%"></i><i class="w" style="width:${w/n*100}%"></i></span>`};
 const tally=L=>{const g=good(L).length,w=weak(L).length,u=L.length-g-w;return ar()?[g&&`المتقن ${g}`,w&&`للمراجعة ${w}`,u&&`لم يُختبر ${u}`].filter(Boolean).join('، '):[g&&`${g} known`,w&&`${w} to revise`,u&&`${u} not tested`].filter(Boolean).join(', ')};
@@ -95,11 +93,11 @@ window.testPage=async(id,keepS)=>{
 };
 window.revisePage=()=>{
  drawNav('revise');const w=allWeak(),every=allCh().flatMap(ids),seen=every.filter(i=>last(i)>=0).length;
- main.innerHTML=banner(svg(TK),'My revision','مراجعتي')+`<div class="tcard"><p${al()}>${seen?ar()?`من ${every.length} مسألة: ${tally(every)}.`:`Out of ${every.length} issues: ${tally(every)}.`:ar()?'اختر كتابا أدناه وابدأ الاختبار. وستظهر هنا المسائل التي تحتاج إلى مراجعة.':'Choose a chapter below and take its test. The issues you need to revise will be listed here.'}</p>${w.length?`<div class="bar"><a class="cta" href="#t-weak"${al()}>${O(`Test my weak issues: ${w.length}`,`اختبرني فيما أخطأت: ${w.length}`)}</a></div>`:''}</div>`+
+ main.innerHTML=banner(svg(TK),'Test yourself','اختبر نفسك')+`<div class="tcard"><p${al()}>${seen?ar()?`من ${every.length} مسألة: ${tally(every)}.`:`Out of ${every.length} issues: ${tally(every)}.`:ar()?'اختر كتابا أدناه وابدأ الاختبار. وستظهر هنا المسائل التي تحتاج إلى مراجعة.':'Choose a chapter below and take its test. The issues you need to revise will be listed here.'}</p>${w.length?`<div class="bar"><a class="cta" href="#t-weak"${al()}>${O(`Test my weak issues: ${w.length}`,`اختبرني فيما أخطأت: ${w.length}`)}</a></div>`:''}</div>`+
  allCh().map(c=>[c,weak(ids(c))]).filter(x=>x[1].length).sort((a,z)=>z[1].length-a[1].length).map(([c,L],i)=>(i?'':`<h2>${tw('Issues to revise','مسائل للمراجعة')}</h2>`)+`<details class="ch"${i<3?' open':''}><summary>${icon(c.id)}${tw(c.en,c.ar)}<small>${L.length}</small></summary>${list(L)}<a class="go" href="#t-${c.id}">${O('Test this chapter','اختبر نفسك في هذا الكتاب')}</a></details>`).join('')+
  PART.map(p=>`<h2>${tw(p[0],p[1])}</h2><div class="recs">${p[2].split(' ').map(i=>CH.find(c=>c.id===i)).map(c=>`<a href="#t-${c.id}"><b>${tw(c.en,c.ar)}</b>${strip(ids(c))}<small${al()}>${tally(ids(c))}</small></a>`).join('')}</div>`).join('')+
- (seen?`<div class="bar" style="margin-top:28px">${b('wipe',O(wipe?'Tap again to erase the record':'Erase my record',wipe?'اضغط مرة أخرى للمسح':'مسح السجل'))}</div>`:'')+`<p class="note"${al()}>${ar()?'هذا السجل محفوظ في هذا المتصفح على هذا الجهاز فقط.':'This record is kept only in this browser, on this device.'}</p>`;
- wipe=0;main.onclickq=k=>{if(k!=='wipe')return;const y=scrollY,x=main.querySelector('[data-q=wipe]');if(x.dataset.sure){R={i:{},c:{}};S=null;keep();revisePage();scrollTo(0,0)}else{x.dataset.sure=1;x.innerHTML=O('Tap again to erase the record','اضغط مرة أخرى للمسح')}};
+ (seen||anyRead()?`<div class="bar" style="margin-top:28px">${b('wipe',O(wipe?'Tap again to erase the record':'Erase my record',wipe?'اضغط مرة أخرى للمسح':'مسح السجل'))}</div>`:'')+`<p class="note"${al()}>${ar()?'هذا السجل محفوظ في هذا المتصفح على هذا الجهاز فقط.':'This record is kept only in this browser, on this device.'}</p>`;
+ wipe=0;main.onclickq=k=>{if(k!=='wipe')return;const y=scrollY,x=main.querySelector('[data-q=wipe]');if(x.dataset.sure){R={i:{},c:{}};S=null;keep();clearRead();revisePage();scrollTo(0,0)}else{x.dataset.sure=1;x.innerHTML=O('Tap again to erase the record','اضغط مرة أخرى للمسح')}};
 };
 main.addEventListener('click',e=>{const x=e.target.closest('[data-q]');if(x&&!x.disabled&&main.onclickq)main.onclickq(x.dataset.q)});
 }
