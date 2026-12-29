@@ -63,8 +63,8 @@ window.whyDet=(m,t2)=>X[m.id]&&X[m.id].d?`<details class="yd"><summary>${one('Th
 window.lesson=(m,mid)=>{const e=X[m.id];if(!e)return mid;
  return `<div class="ls"><h2 class="lh">${tw(m.en,m.ar)}</h2>`+
  step(1,e.c?one('The text, from the commentary','النص من الشرح'):one('The matn','المتن'),`<div class="mts">${e.m.map(mt).join('')}</div><p class="hint">${one('Tap any word for its meaning in the dictionary.','اضغط على أي كلمة لترى معناها في المعجم.')}</p><h4>Translation</h4><p class="tr">${esc(e.t)}</p><h4>Key words</h4><ul class="kw">${e.w.map(x=>`<li><b lang="ar">${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ul><a class="btn" href="#x-${e.at}">${svg(BK)}&nbsp; ${one('Read it in the text with its commentary','اقرأه في النص مع الشرح')}</a>`,'k1')+
- step(2,one('Explanation','الشرح'),`<p class="tr">${esc(e.x)}</p>${e.g?graph(e.g):''}`,'k2')+
- step(3,one('Example','مثال'),`<p class="tr">${esc(e.ex)}</p><ol class="sy">${e.s.map(x=>`<li>${pic(x[0])}<span>${esc(x[1])}</span></li>`).join('')}</ol><div class="oc">${e.o.map(x=>`<div class="b${x[1]}"><span class="ws">${whoTag(x[0])}</span><p>${esc(x[2])}</p></div>`).join('')}</div>`,'k4')+
+ step(2,one('Explanation','الشرح'),`<p class="tr">${hl(e.x)}</p>${e.g?graph(e.g):''}`,'k2')+
+ step(3,one('Example','مثال'),e.z?cases(e.z):`<p class="tr">${esc(e.ex)}</p><ol class="sy">${e.s.map(x=>`<li>${pic(x[0])}<span>${esc(x[1])}</span></li>`).join('')}</ol><div class="oc">${e.o.map(x=>`<div class="b${x[1]}"><span class="ws">${whoTag(x[0])}</span><p>${esc(x[2])}</p></div>`).join('')}</div>`,'k4')+
  step(4,one('The imams who differ, and why','الأئمة المختلفون وسبب الخلاف'),whyBox(m)+refs(m.k,m.a,m.z,m.b),'k3')+
  `<p class="note">The translation, the explanation, the example and the reasons were written by an AI (Claude) from al-Hidayah. No scholar has checked them, so check them with your teacher before an exam.</p></div>`};
 
