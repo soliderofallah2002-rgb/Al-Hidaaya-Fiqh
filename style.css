@@ -415,3 +415,15 @@ main:focus-visible{outline:0}
 .ca{display:flex;gap:9px;margin:7px 0 0;font-size:1.04rem;line-height:1.5;font-weight:600}.ca i{flex:none;width:24px;height:24px;border-radius:50%;color:#fff;background:#2b78c2;font-style:normal;font-size:.9rem;line-height:24px;text-align:center}.cy .ca i{background:#17804f}.cn .ca i{background:#c93f34}.cw{margin:6px 0 0;line-height:1.55}.cw b{color:var(--rub)}
 @media(max-width:760px){.cs{grid-template-columns:1fr}.story{align-items:flex-start;padding:12px 14px}.story .pic{width:52px;height:52px}.cs .pic{width:44px;height:44px}}
 @media(max-width:760px){.wi{grid-template-columns:1fr 1fr;gap:8px}.wi li{padding:7px 8px;gap:7px;align-items:flex-start}.wi .pic{width:32px;height:32px}.wi b{font-size:.98rem;line-height:1.35}.wi small{font-size:.84rem;line-height:1.4;display:block}}
+
+/* the Text page: a big button for each book, and inside a book a row to change to another */
+.kh{font-size:1.45rem;margin:6px 2px 12px;display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;color:var(--acc,#00785a)}
+.kb{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:20px}
+.kb a{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--page);border:2px solid var(--rule);border-radius:18px;text-decoration:none;color:inherit;min-height:84px}
+.kb a:hover,.kb a:focus-visible{border-color:#ffcb3d;background:#fffaf0}
+.kb .ki{flex:none;width:52px;height:52px;border-radius:14px;background:#00785a;color:#ffd24d;display:grid;place-items:center}.kb .ki svg{width:28px;height:28px}
+.kb .kn{flex:1;min-width:0;display:flex;flex-direction:column}.kb .kn b{font-size:1.5rem;line-height:1.5;color:#00785a}.kb .kn>span{font-weight:600}.kb .kn small{color:var(--mut,#4a635b)}
+.kt{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:0 0 8px;scrollbar-width:none;position:relative}.kt::-webkit-scrollbar{display:none}
+.kt a{flex:none;display:grid;grid-template-columns:auto auto;column-gap:8px;align-items:center;padding:7px 14px;border:2px solid var(--rule);border-radius:14px;background:var(--page);text-decoration:none;color:inherit;min-height:48px}
+.kt svg{width:22px;height:22px;grid-row:1/3;color:#00785a}.kt [lang=ar]{font-size:1.12rem;line-height:1.35}.kt small{font-size:.78rem;line-height:1.2}
+.kt a[aria-current]{background:#00785a;border-color:#00785a;color:#fff}.kt a[aria-current] svg{color:#ffd24d}

@@ -103,10 +103,15 @@ window.homePage=()=>{
 const cr=(...a)=>`<nav class="cr" aria-label="${ar()?'موضعك':'Where you are'}">${a.map(x=>x[1]?`<a href="${x[1]}">${x[0]}</a>`:`<span>${x[0]}</span>`).join('')}</nav>`;
 const HO=()=>[one('Home','الرئيسية'),'#home'],TX=()=>[one('Text','النص'),'#text'];
 // the text: chapters and their sections
+// first the books (kutub), one big button each; a book opens with its own sections (fusul) and a row of buttons to change to another book
+const kitabs=id=>`<nav class="kt" aria-label="${ar()?'الكتب':'Chapters'}">${chs().map(c=>`<a href="#text-${c.id}"${c.id===id?' aria-current="page"':''}>${icon(c.id)}<span lang="ar">${esc(c.ar)}</span>${ar()?'':`<small>${esc(c.en)}</small>`}</a>`).join('')}</nav>`;
 window.textPage=id=>{
- drawNav('text');const C=id?[chOf(id)].filter(Boolean):chs(),L0=id&&C[0]?spot((RD.tc||{})[id]):last(),pl=c=>spot((RD.tc||{})[c.id]);
- main.innerHTML=cr(HO(),id&&C[0]?TX():[one('Text','النص')],...(id&&C[0]?[[one(C[0].en,C[0].ar)]]:[]))+banner(svg(TXT),'Study the text','ادرس النص',one('Every line of the matn with its translation, and the whole commentary under it','كل سطر من المتن وتحته الشرح كاملا'))+(L0||marksN()?`<div class="cons top">${carry(L0)}${marksCard()}</div>`:'')+form()+
- C.map(c=>`<h2>${tw(c.en,c.ar)}</h2>${!id&&pl(c)&&(!L0||pl(c).h!==L0.h)?`<p class="here"><a href="#${pl(c).h}">${one('Carry on in this chapter','تابع في هذا الكتاب')}: ${one(pl(c).s[0],pl(c).s[1])}, ${one(`line ${pl(c).j+1}`,`السطر ${pl(c).j+1}`)}</a></p>`:''}<div class="sx">${D.sec[c.id].map((s,i)=>{const k=known(c.id,i);return `<a href="#x-${c.id}-${i}"${pl(c)&&pl(c).i===i?' class="was"':''}><span class="nb">${k===s[2]?'✓':i+1}</span><span class="nm">${tw(s[0],s[1])}</span>${pb(k,s[2],'lines known')}</a>`}).join('')}</div>`).join('')+`<p style="margin-top:24px"><a class="btn" href="#book">${svg(BK)}&nbsp; ${one('Read it page by page instead','اقرأه صفحة صفحة')}</a></p>`;
+ drawNav('text');const c=id&&chOf(id),pl=x=>spot((RD.tc||{})[x.id]),bk=`<p style="margin-top:24px"><a class="btn" href="#book">${svg(BK)}&nbsp; ${one('Read it page by page instead','اقرأه صفحة صفحة')}</a></p>`;
+ if(c){const P=pl(c);
+  main.innerHTML=cr(HO(),TX(),[one(c.en,c.ar)])+kitabs(c.id)+`<h1 class="kh">${tw(c.en,c.ar)}</h1>${P?`<p class="here"><a href="#${P.h}">${one('Carry on in this chapter','تابع في هذا الكتاب')}: ${one(P.s[0],P.s[1])}, ${one(`line ${P.j+1}`,`السطر ${P.j+1}`)}</a></p>`:''}<div class="sx">${D.sec[c.id].map((s,i)=>{const k=known(c.id,i);return `<a href="#x-${c.id}-${i}"${P&&P.i===i?' class="was"':''}><span class="nb">${k===s[2]?'✓':i+1}</span><span class="nm">${tw(s[0],s[1])}</span>${pb(k,s[2],'lines known')}</a>`}).join('')}</div>`+bk;
+  const s=document.querySelector('.kt [aria-current]');if(s&&s.scrollIntoView)s.parentNode.scrollLeft=s.offsetLeft-s.parentNode.clientWidth/2+s.clientWidth/2;return}
+ const L0=last();
+ main.innerHTML=cr(HO(),[one('Text','النص')])+`<h1 class="kh">${tw('Choose a chapter','اختر الكتاب')}</h1><div class="kb">${chs().map(c=>{const P=pl(c);return `<a href="#text-${c.id}"><span class="ki">${icon(c.id)}</span><span class="kn"><b lang="ar">${esc(c.ar)}</b>${ar()?'':`<span>${esc(c.en)}</span>`}<small>${one(`${D.sec[c.id].length} sections, ${lines(c)} lines${P?`. You were at section ${P.i+1}`:''}`,`${D.sec[c.id].length} فصلا، ${lines(c)} سطرا`)}</small></span>${svg(CHV,'ic fl')}</a>`}).join('')}</div>`+(L0||marksN()?`<div class="cons top">${carry(L0)}${marksCard()}</div>`:'')+form()+bk;
  onSearch();
 };
 window.sectionPage=async(cid,i,at,keep)=>{
