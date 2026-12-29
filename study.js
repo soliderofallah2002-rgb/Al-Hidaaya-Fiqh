@@ -76,7 +76,8 @@ const isP=c=>Array.isArray(c),plain=c=>isP(c)?c.map(x=>x.join(' ')).join(' '):c|
 const sharh=c=>!isP(c)?`<p lang="ar" class="shr">${words(c).replace(/\n/g,'<br>')}</p>`:ar()?`<p lang="ar" class="shr">${words(c.map(x=>x[0]).join(' '))}</p>`:
  `<div class="sg">${c.map(x=>`<div><p lang="ar" class="shr">${words(x[0])}</p><div><p class="se"${hide?' hidden':''}>${hl(x[1])}</p>${hide?'<button class="btn rv2" data-x="one">Show the English</button>':''}</div></div>`).join('')}</div>`;
 
-// home: where to go, then the three chapters
+// home: where to go, then the chapters
+window.chNames=()=>{const L=chs().map(c=>c.en);return L.slice(0,-1).join(', ')+' and '+L[L.length-1]};
 const chs=()=>PART[0][2].split(' ').map(chOf),lines=c=>D.sec[c.id].reduce((a,s)=>a+s[2],0);
 const known=(c,i)=>Object.keys(RD.k||{}).filter(k=>k.startsWith(i===undefined?c+'-':`${c}-${i}-`)).length;
 const pb=(n,t,w)=>`<span class="pg"><span class="strip" aria-hidden="true"><i class="g" style="width:${n/t*100}%"></i></span><small>${ar()?`${n} من ${t}`:`${n} of ${t} ${w}`}</small></span>`;
@@ -87,7 +88,7 @@ const TXT='M5 4h14v16H5zM9 9h6M9 13h6',PICI='M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M
 window.homePage=()=>{
  drawNav('');const x=last();
  const T=(h,k,i,a,b,z)=>`<a class="tile ${k}" href="${h}"><span class="ti">${svg(i)}</span><b>${one(a,b)}</b><span>${z}</span></a>`;
- main.innerHTML=`<div class="hero h3"><h1><span lang="ar">موسوعة الفقه الحنفي</span>${ar()?'':'<span>Study and revise al-Hidayah: Prayer, Zakah and Sales</span>'}</h1>${form()}</div>
+ main.innerHTML=`<div class="hero h3"><h1><span lang="ar">موسوعة الفقه الحنفي</span>${ar()?'':`<span>Study and revise al-Hidayah: ${chNames()}</span>`}</h1>${form()}</div>
  <h2>${tw('What do you want to do?','ماذا تريد أن تفعل؟')}</h2><div class="tiles">${
   T('#text','t1',TXT,'Study the text','ادرس النص',one('Every line with its translation and commentary. Press Explain for an example in pictures','كل سطر مع شرحه، واضغط «الشرح والمثال» لترى مثالا مصورا'))+
   T('#marks','t2',BMI,'My bookmarks','المحفوظات',one(marksN()?`${marksN()} saved`:'The lines you save, all in one place',marksN()?`عددها ${marksN()}`:'ما تحفظه من الأسطر في مكان واحد'))+
@@ -160,7 +161,7 @@ window.marksPage=async keep=>{
  if(keep)scrollTo(0,y);
 };
 // one line of the text explained: the matn, an explanation, an example in pictures, and who differs
-const XL=['zak','buy','sal'];
+const XL=['sal','zak','saw','haj','buy'];
 const xpl=(c,i,j,u,E)=>E[`${i}-${j}`]||u.q?`<a class="btn ex" href="#e-${c}-${i}-${j}">${svg(PICI)}&nbsp; ${one('Explain','الشرح والمثال')}</a>`:'';
 // the explanations written for single lines, where there are any
 const linesOf=c=>XL.includes(c)?get(`lines/${c}.json`):Promise.resolve({});
