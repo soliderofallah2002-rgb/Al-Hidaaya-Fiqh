@@ -158,6 +158,9 @@ const xpl=(c,i,j,u,E)=>E[`${i}-${j}`]||u.q?`<a class="btn ex" href="#e-${c}-${i}
 // the explanations written for single lines, where there are any
 const linesOf=c=>XL.includes(c)?get(`lines/${c}.json`):Promise.resolve({});
 const pics=L=>`<ol class="sy" style="--n:${L.length}">${L.map(x=>`<li>${pic(x[0])}<span>${esc(x[1])}</span></li>`).join('')}</ol>`;
+// a full example: who is who, the story, and then what happens in each case
+const MK={y:'✓',n:'✗',i:'→'};
+const cases=e=>(e.w?`<ul class="wi">${e.w.map(x=>`<li>${pic(x[0])}<span><b>${esc(x[1])}</b><small>${hl(x[2])}</small></span></li>`).join('')}</ul>`:'')+`<div class="story">${pic(e.e[0])}<p>${hl(e.e[1])}</p></div><div class="cs">${e.c.map(c=>`<div class="c${c[1]}">${pic(c[0])}<div><b class="cq">${hl(c[2])}</b>${c[3]?`<p class="ca"><i>${MK[c[1]]}</i><span>${hl(c[3])}</span></p>`:''}${c[4]?`<p class="cw"><b>Why?</b> ${hl(c[4])}</p>`:''}</div></div>`).join('')}</div>`;
 const views=L=>`<div class="yb"><div class="yp"><div class="yc">${L.filter(v=>{const h=[...v[0]].filter(x=>IM[x]);return !h.length||h.some(x=>st.on.includes(x))}).map(v=>`<section><h5 style="${whoC(v[0])}">${tw(whoN(v[0],0),whoN(v[0],1))}</h5><div><p class="yv">${hl(v[1])}</p><p class="yw"><b>Why:</b> ${hl(v[2])}</p></div></section>`).join('')||`<p class="note">${t('pick')}</p>`}</div></div></div>`;
 // the key words of a line, from the short meanings in terms.json
 const NOKW=new Set('إذا إذ في على من عن إلى أو أم ما لم لا هو هي ثم كان كانت يكون تكون قد كل ذلك هذا هذه غير قال وقال قالا إلا بعد قبل عند أن إن فإن وإن ولو لو الله رحمه رحمهما تعالى أبي أبو حنيفة يوسف محمد ومحمد'.split(' '));
@@ -174,7 +177,7 @@ window.linePage=async(cid,i,j)=>{
  main.innerHTML=cr(HO(),TX(),[one(c.en,c.ar),'#text-'+cid],[one(sc[0],sc[1]),back],[one(`Line ${j+1} explained`,`شرح السطر ${j+1}`)])+`<div class="bar ua"><a class="btn" href="${back}">${svg(TXT)}&nbsp; ${one('Back to the text','العودة إلى النص')}</a>${kn()}${bmBtn('x-'+k)}</div>`+
  (e?`<div class="ls">`+step(1,one('The matn','المتن'),`<div class="mts">${mt(u.m)}</div><p class="hint">${one('Tap any word for its meaning in the dictionary.','اضغط على أي كلمة لترى معناها في المعجم.')}</p><h4>Translation</h4><p class="tr">${hl(u.t)}</p>${K}`,'k1')+
   step(2,one('Explanation','الشرح'),`<p class="tr">${hl(e.x)}</p>${u.c?`<div class="un in"><div><details class="sd"><summary>${one('Commentary (sharh) in Arabic and English','الشرح')}</summary>${sharh(u.c)}</details></div></div>`:''}`,'k2')+
-  step(3,one('Example','مثال'),pics(e.s),'k4')+(e.d?step(4,one('The imams who differ, and why','الأئمة المختلفون وسبب الخلاف'),views(e.d),'k3'):'')+
+  step(3,one('Example','مثال'),e.e?cases(e):pics(e.s),'k4')+(e.d?step(4,one('The imams who differ, and why','الأئمة المختلفون وسبب الخلاف'),views(e.d),'k3'):'')+
   `<p class="note">The translation, the explanation, the example and the reasons were written by an AI (Claude) from al-Hidayah. No scholar has checked them, so check them with your teacher before an exam.</p></div>`
  :u.q.map(q=>{const m=M[q],top=m.p||q,L=[m.p,...(m.s||[])].filter(Boolean);RD.at=top;(RD.r=RD.r||{})[top]=1;keepRead();return lesson(m,'')+(L.length?`<h2>${tw('Linked questions','مسائل مرتبطة')}</h2><ul class="wk">${L.map(z=>`<li><a href="#e-${X[z].at}">${tw(M[z].en,M[z].ar)}</a></li>`).join('')}</ul>`:'')}).join(''))+
  `<div class="foot"><div><a class="btn bk2" href="${to(all[n-1])}">${svg(CHV,'ic fl rv')}${one('Back','السابق')}</a><span class="mid"><b>${j+1}/${S[i].u.length}</b> <small>${one(sc[0],sc[1])}</small></span><a class="cta" href="${to(all[n+1])}">${one('Next line','السطر التالي')}${svg(CHV,'ic fl')}</a></div></div>`;
