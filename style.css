@@ -408,3 +408,4 @@ main:focus-visible{outline:0}
 .fr.mk{margin-top:18px}
 .all4{margin:12px 0 0}
 #tabs a{position:relative}#tabs .mkn{position:absolute;top:5px;left:calc(50% + 8px);min-width:19px;padding:0 5px;border-radius:10px;background:var(--gold);color:var(--ink);font-size:.72rem;line-height:19px;font-weight:700;text-align:center}#tabs .mkn:empty{display:none}
+.upd{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:96px;box-shadow:0 6px 24px #0005;border:0;cursor:pointer;font:inherit;font-weight:700}

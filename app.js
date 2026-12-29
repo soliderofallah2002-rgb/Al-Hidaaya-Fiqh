@@ -167,6 +167,11 @@ document.addEventListener('keydown',e=>{
 $('#q').onkeydown=e=>{if(e.key==='Enter'&&e.target.value.trim().length>1){location.hash='#s-'+encodeURIComponent(e.target.value.trim());e.target.value='';e.target.blur()}};
 nav.addEventListener('click',e=>{const a=e.target.closest('a');if(a){$('#q').value='';if(a.getAttribute('href')===location.hash)route()}});
 main.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&!a.getAttribute('href').startsWith('#p-'))$('#q').value=''});
-addEventListener('hashchange',()=>route());
+// a newer copy of the site is loaded by itself the next time the reader opens another page, or at once with the button
+let fresh=false;
+const look=async()=>{if(fresh||document.hidden||!navigator.onLine||!VER)return;try{const r=await fetch('files.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.json()).ver;if(!v||v===VER)return;
+ if(!(await (await fetch('./',{cache:'reload'})).text()).includes('?v='+v))return;fresh=true;const b=document.createElement('button');b.className='upd cta';b.innerHTML=one('A new version is ready. Load it now','نسخة جديدة جاهزة. حدّث الآن');b.onclick=()=>location.reload();document.body.append(b)}catch(e){}};
+setInterval(look,45000);setTimeout(look,2500);document.addEventListener('visibilitychange',look);
+addEventListener('hashchange',()=>fresh?location.reload():route());
 chrome();
 Promise.all([get('data.json'),get('explain.json')]).then(([d,x])=>{D=d;X=x;CH=d.chapters;M=Object.fromEntries(d.issues.map(x=>[x.id,x]));route()}).catch(()=>{main.innerHTML=`<p class="note">${t('fail')}</p>`});
