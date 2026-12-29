@@ -37,8 +37,8 @@ const head=e=>{const m=e[1].match(/^[\u0621-\u0655\u0670\u0671 ]+/);return (m&&m
 const xbtn='<button class="lx" data-close aria-label="Close">×</button>';
 function shell(w,h){box.innerHTML=`<header><b lang="ar">${esc(w)}</b><span>Lane's Lexicon</span>${para?'<button class="lcopy" data-copy>Copy text</button>':''}${xbtn}</header><div class="lbody" tabindex="0">${h}</div>`;box.hidden=back.hidden=false}
 // the meaning in this book, for the common words of the matn: terms.json, written for this site
-let TM=null;const term=async w=>{if(!TM)try{TM=await (await fetch('terms.json?v='+VERL)).json()}catch(e){return ''}w=bare(w);
- for(const x of [w,w.replace(/^[وف]/,''),w.replace(/^[وف]?(ال|بال|كال)/,''),w.replace(/^[وف]?لل/,''),w.replace(/^[وف]?[بلك]/,'')])if(x.length>1&&TM[x])return TM[x];return ''};
+let TM=null;const term=async w=>{if(!TM)try{TM=await (await fetch('terms.json?v='+VERL)).json()}catch(e){return ''}w=bare(w);const cid=(location.hash.match(/^#[xe]-([a-z]+)/)||[])[1];
+ for(const x of [w,w.replace(/^[وف]/,''),w.replace(/^[وف]?(ال|بال|كال)/,''),w.replace(/^[وف]?لل/,''),w.replace(/^[وف]?[بلك]/,'')]){const v=TM[cid+':'+x]||TM[x];if(x.length>1&&v)return v}return ''};
 async function look(w,pick=0){
  const me=last={};shell(w,'<p class="ln">Looking it up…</p>');
  let I,h='';const tm=pick?'':await term(w),top=tm?`<div class="tm"><small>Meaning in this book</small><p>${esc(tm)}</p></div><h5>Lane's Lexicon</h5>`:'';if(last!==me)return;

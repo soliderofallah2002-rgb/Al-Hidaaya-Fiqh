@@ -35,7 +35,15 @@ const PIC={
  tick:()=>c(32,32,26,'#1f9d68')+l('M20 33l9 9 16-19',W,6),cross:()=>c(32,32,26,R)+l('M22 22l20 20M42 22L22 42',W,6),town:()=>r(4,52,56,5,N,2)+r(8,24,14,28,B)+r(24,12,16,40,V)+r(42,30,14,22,O)+[[11,29],[16,29],[11,37],[16,37],[28,18],[34,18],[28,27],[34,27],[28,36],[34,36],[46,35],[51,35]].map(a=>r(a[0],a[1],3,4,'#fff3c4')).join(''),
  village:()=>r(4,48,56,9,'#8fce8f',4)+p('M8 48V36l10-9 10 9v12z',S)+p('M5 37l13-12 13 12z',R)+r(15,40,6,8,INK)+l('M46 48V34','#9b6a3c',4)+c(46,27,10,N),meat:()=>p('M14 40C6 22 26 8 42 14s16 24 2 32-26 6-30-6z',R)+p('M21 37c-4-10 7-20 18-16s9 14 0 19-16 4-18-3z','#ff9d93')+c(30,30,5,W)+l('M14 42l-7 8',S,6),
  phone:()=>r(18,5,28,54,INK,6)+r(21,12,22,36,'#a9e2ff',2)+c(32,53.500,2.500,W),laptop:()=>r(12,14,40,28,INK,4)+r(16,18,32,20,'#a9e2ff',1)+p('M4 44h56l-4 8H8z','#8fa3a0'),car:()=>p('M6 42V32l8-2 7-12h22l8 12 7 3v9z',R)+p('M20 30l5-8h6v8zM34 22h7l5 8H34z','#cfeeff')+wheel(18,43)+wheel(46,43),
- van:()=>p('M4 44V18a4 4 0 0 1 4-4h30v30zM40 20h10l10 13v11H40z',B)+p('M44 24h5l6 9H44z','#d9f2ff')+wheel(17,45)+wheel(48,45),bike:()=>`<circle cx="16" cy="42" r="11" fill="none" stroke="${INK}" stroke-width="3"/><circle cx="48" cy="42" r="11" fill="none" stroke="${INK}" stroke-width="3"/>`+l('M16 42l10-18h16l6 18M26 24l8 18h-18M34 42l8-18M42 24l-2-6h7M22 22h8',R,3.500)
+ van:()=>p('M4 44V18a4 4 0 0 1 4-4h30v30zM40 20h10l10 13v11H40z',B)+p('M44 24h5l6 9H44z','#d9f2ff')+wheel(17,45)+wheel(48,45),bike:()=>`<circle cx="16" cy="42" r="11" fill="none" stroke="${INK}" stroke-width="3"/><circle cx="48" cy="42" r="11" fill="none" stroke="${INK}" stroke-width="3"/>`+l('M16 42l10-18h16l6 18M26 24l8 18h-18M34 42l8-18M42 24l-2-6h7M22 22h8',R,3.500),
+ kaabah:()=>p('M10 20l22-10 22 10v28L32 58 10 48z',INK)+p('M10 20l22-10 22 10-22 10z','#2f6a5b')+p('M10 26l22 10 22-10v6L32 42 10 32z',G)+p('M41 42l7-3v12l-7 3z',G),
+ tent:()=>r(4,8,56,48,'#ffe9b8',10)+p('M32 14L8 50h48z',W)+p('M32 14l-8 36h16z',N)+l('M32 14V8',R),hill:()=>r(4,8,56,48,'#d3efff',10)+p('M4 48c10-4 14-26 28-26s18 22 28 26v2a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z','#b98a5a')+r(29,13,6,12,W,1),
+ pebbles:()=>r(29,6,15,38,'#93a39d',3)+p('M14 44h46l-6 13H20z','#cbbfa6')+c(8,16,3.500,'#8a6f4e')+c(17,24,3.500,'#8a6f4e')+c(7,31,3.500,'#8a6f4e'),
+ scissors:()=>`<circle cx="19" cy="47" r="8" fill="none" stroke="${R}" stroke-width="5"/><circle cx="45" cy="47" r="8" fill="none" stroke="${R}" stroke-width="5"/>`+l('M24 40L44 9M40 40L20 9','#7f8f98',5)+c(32,27,2.500,INK),
+ perfume:()=>r(14,26,28,31,V,5)+r(22,14,12,12,G,2)+r(18,35,20,13,'#dcd0f7',2)+l('M41 14l8-5M42 19h10M41 24l8 5',B,2.500),sandal:()=>`<ellipse cx="32" cy="34" rx="15" ry="25" fill="#9b6a3c"/><ellipse cx="32" cy="34" rx="11" ry="21" fill="#c98f4e"/>`+l('M19 34q13-16 26 0M32 26v-9',INK,4),
+ plane:()=>p('M30 5h4l3 19 21 13v6l-21-6-2 13 7 5v4l-10-3-10 3v-4l7-5-2-13-21 6v-6l21-13z',B),bus:()=>r(4,14,56,30,O,5)+[9,21,33,45].map(x=>r(x,19,9,10,'#d9f2ff',1)).join('')+r(4,34,56,3,W)+wheel(17,45)+wheel(47,45),
+ grass:()=>r(4,8,56,48,'#e9f7df',10)+l('M15 50q0-16-6-24M24 50q2-20-1-32M33 50V22M41 50q0-18 5-30M50 50q1-10 6-18','#2f8a4a',4),bed:()=>r(6,32,52,11,B,3)+r(5,20,5,34,INK,2)+r(54,28,5,26,INK,2)+r(12,25,15,8,S,3)+r(42,10,5,15,R,1)+r(37,15,15,5,R,1),
+ egg:()=>`<ellipse cx="32" cy="34" rx="18" ry="24" fill="${S}"/>`+l('M15 34l7-5 6 7 7-8 7 7 7-5','#b9a57a',3),people:()=>c(15,24,7,'#e0b48a')+c(49,24,7,'#e0b48a')+p('M3 56c0-16 4-23 12-23s12 7 12 23z',N)+p('M37 56c0-16 4-23 12-23s12 7 12 23z',O)+c(32,17,8,'#eac39d')+p('M17 58c0-20 6-31 15-31s15 11 15 31z',B)
 };
 const pic=k=>`<svg class="pic" viewBox="0 0 64 64" aria-hidden="true">${(PIC[k]||PIC.question)()}</svg>`;
 // the stick and its shadow, for the end of Zuhr
@@ -172,13 +180,13 @@ const cases=e=>(e.w?`<ul class="wi">${e.w.map(x=>`<li>${pic(x[0])}<span><b>${esc
 const views=L=>`<div class="yb"><div class="yp"><div class="yc">${L.filter(v=>{const h=[...v[0]].filter(x=>IM[x]);return !h.length||h.some(x=>st.on.includes(x))}).map(v=>`<section><h5 style="${whoC(v[0])}">${tw(whoN(v[0],0),whoN(v[0],1))}</h5><div><p class="yv">${hl(v[1])}</p><p class="yw"><b>Why:</b> ${hl(v[2])}</p></div></section>`).join('')||`<p class="note">${t('pick')}</p>`}</div></div></div>`;
 // the key words of a line, from the short meanings in terms.json
 const NOKW=new Set('إذا إذ في على من عن إلى أو أم ما لم لا هو هي ثم كان كانت يكون تكون قد كل ذلك هذا هذه غير قال وقال قالا إلا بعد قبل عند أن إن فإن وإن ولو لو الله رحمه رحمهما تعالى أبي أبو حنيفة يوسف محمد ومحمد'.split(' '));
-const keyw=async m=>{let T;try{T=await get('terms.json')}catch(e){return ''}const O=[];
+const keyw=async(m,cid)=>{let T;try{T=await get('terms.json')}catch(e){return ''}const O=[];
  for(const w of m.match(/[\u0621-\u0655\u0670\u0671]+/g)||[]){const p=w.replace(/[\u064b-\u0655\u0670]/g,'');if(NOKW.has(p)||NOKW.has(p.replace(/^[وف]/,'')))continue;
-  for(const x of [p,p.replace(/^[وف]/,''),p.replace(/^[وف]?(ال|بال|كال)/,''),p.replace(/^[وف]?لل/,''),p.replace(/^[وف]?[بلك]/,'')])if(x.length>2&&T[x]&&!NOKW.has(x)){if(!O.some(o=>o[1]===T[x]))O.push([w,T[x]]);break}}
- return O.length?`<h4>Key words</h4><ul class="kw">${O.slice(0,9).map(x=>`<li><b lang="ar">${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ul>`:''};
+  for(const x of [p,p.replace(/^[وف]/,''),p.replace(/^[وف]?(ال|بال|كال)/,''),p.replace(/^[وف]?لل/,''),p.replace(/^[وف]?[بلك]/,'')]){const v=T[cid+':'+x]||T[x];if(x.length>1&&v&&(x.length>2||T[cid+':'+x])&&!NOKW.has(x)){if(!O.some(o=>o[1]===v))O.push([w,v,x]);break}}}
+ return O.length?`<h4>Key words</h4><ul class="kw">${[...O.filter(x=>T[cid+':'+x[2]]),...O.filter(x=>!T[cid+':'+x[2]])].slice(0,9).map(x=>`<li><b lang="ar">${esc(x[0])}</b><span>${esc(x[1])}</span></li>`).join('')}</ul>`:''};
 window.linePage=async(cid,i,j)=>{
  const c=chOf(cid),sc=c&&D.sec[cid][i];if(!sc)return textPage();drawNav('text');document.body.dataset.view='x';const h=location.hash;
- let S,E,K;try{[S,E]=await Promise.all([get(`text/${cid}.json`),linesOf(cid)]);K=S[i].u[j]&&!ar()?await keyw(S[i].u[j].m):''}catch(e){main.innerHTML=`<p class="note">${t('fail')}</p>`;return}
+ let S,E,K;try{[S,E]=await Promise.all([get(`text/${cid}.json`),linesOf(cid)]);K=S[i].u[j]&&!ar()?await keyw(S[i].u[j].m,cid):''}catch(e){main.innerHTML=`<p class="note">${t('fail')}</p>`;return}
  if(location.hash!==h)return;const u=S[i].u[j],e=E[`${i}-${j}`];if(!u||!e&&!u.q)return sectionPage(cid,i,-1);
  const all=S.flatMap((s,a)=>s.u.map((x,b)=>x.q||E[`${a}-${b}`]?[a,b]:0)).filter(Boolean),n=all.findIndex(x=>x[0]===i&&x[1]===j),to=x=>x?`#e-${cid}-${x[0]}-${x[1]}`:'#text-'+cid,back=`#x-${cid}-${i}-${j}`,k=`${cid}-${i}-${j}`;RD.k=RD.k||{};place(`e-${k}`);
  const kn=()=>`<button class="btn kn" data-k="${k}" aria-pressed="${!!RD.k[k]}">${one(RD.k[k]?'✓ I know this':'I know this',RD.k[k]?'✓ حفظته':'حفظته')}</button>`;
