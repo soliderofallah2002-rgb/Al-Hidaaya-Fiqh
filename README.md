@@ -8,6 +8,7 @@ The short summaries were written by an AI, Claude, from the linked passages. The
 - `text/`: the matn line by line, with its translation and the commentary in Arabic and English
 - `lines/`: the explanation, example and differences written for each line
 - `book/`: the Arabic text of these chapters, page by page
+- `bookv/`: the same words with harakaat, page by page
 - `index.html`, `style.css`, `app.js`, `fonts/`: the website
 
 Text: al-Maktabah al-Shamilah through the [OpenITI corpus](https://github.com/OpenITI), CC BY-NC-SA 4.0 (non-commercial). Scans: [Internet Archive](https://archive.org/details/AlHidayahVol5).
