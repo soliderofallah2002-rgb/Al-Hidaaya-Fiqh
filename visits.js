@@ -7,7 +7,7 @@ const GC='',PATH='/Al-Hidaayah/unique-visitors',KEY='hfiqh-counted';
 const live=GC&&/\.github\.io$/.test(location.hostname);let n=0,mine=0,got=false;
 try{mine=localStorage.getItem(KEY)?1:0}catch(e){mine=1}
 window.drawVisits=()=>{const el=document.getElementById('visits'),v=got?Math.max(n,mine):0;if(!el)return;el.hidden=!v;
- if(v)el.innerHTML=ar()?`<span lang="ar">عدد زوار الموقع: <bdi>${v.toLocaleString('en-GB')}</bdi></span>`:`${v.toLocaleString('en-GB')} unique ${v===1?'visitor':'visitors'}`};
+ if(v)el.innerHTML=ar()?`<span lang="ar">عَدَدُ زُوَّارِ الْمَوْقِعِ: <bdi>${v.toLocaleString('en-GB')}</bdi></span>`:`${v.toLocaleString('en-GB')} unique ${v===1?'visitor':'visitors'}`};
 const read=()=>fetch(`${GC}/counter/${encodeURIComponent(PATH)}.json`).then(r=>r.ok||r.status===404?r.json().catch(()=>({})):Promise.reject()).then(j=>{n=parseInt(String(j.count_unique||j.count||0).replace(/\D/g,''),10)||0;got=true;drawVisits()}).catch(()=>{});
 if(live){
  if(mine)read();else{

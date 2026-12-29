@@ -8,9 +8,9 @@ let can=false,ask=null,state='',pc=0,mb=0,help=false,busy=false,added=app;
 const W={en:{go:'Install to use offline',save:'Save for offline use',on:'Saving on this device…',ok:'Saved on this device. It works without internet.',bad:'The download stopped. Check your internet connection, then tap the button to carry on.',full:'There is not enough free space on this device to save the book.',
   ios:'To add it to your home screen: tap the Share button in your browser, then “Add to Home Screen”. Open it from there once while you are online, so it can finish saving.',
   oth:'To add it as an app: open your browser menu and choose “Install app” or “Add to Home screen”. Without that, this page still works offline in this browser.'},
- ar:{go:'ثبّت التطبيق لاستعماله دون إنترنت',save:'احفظه لاستعماله دون إنترنت',on:'جارٍ الحفظ على الجهاز…',ok:'حُفظ على هذا الجهاز، ويعمل دون إنترنت.',bad:'توقف التنزيل. تحقق من اتصالك بالإنترنت ثم اضغط الزر للمتابعة.',full:'لا توجد مساحة كافية على هذا الجهاز لحفظ الكتاب.',
-  ios:'لإضافته إلى الشاشة الرئيسية: اضغط زر المشاركة في المتصفح ثم «إضافة إلى الشاشة الرئيسية». ثم افتحه منها مرة وأنت متصل بالإنترنت ليكتمل الحفظ.',
-  oth:'لإضافته تطبيقًا: افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». ومن دون ذلك تعمل هذه الصفحة دون إنترنت في هذا المتصفح.'}};
+ ar:{go:'ثَبِّتِ التَّطْبِيقَ لِاسْتِعْمَالِهِ دُونَ إِنْتَرْنِتْ',save:'احْفَظْهُ لِاسْتِعْمَالِهِ دُونَ إِنْتَرْنِتْ',on:'جَارٍ الْحِفْظُ عَلَى الْجِهَازِ…',ok:'حُفِظَ عَلَى هَذَا الْجِهَازِ، وَيَعْمَلُ دُونَ إِنْتَرْنِتْ.',bad:'تَوَقَّفَ التَّنْزِيلُ. تَحَقَّقْ مِنَ اتِّصَالِكَ بِالْإِنْتَرْنِتْ ثُمَّ اضْغَطِ الزِّرَّ لِلْمُتَابَعَةِ.',full:'لَا تُوجَدُ مِسَاحَةٌ كَافِيَةٌ عَلَى هَذَا الْجِهَازِ لِحِفْظِ الْكِتَابِ.',
+  ios:'لِإِضَافَتِهِ إِلَى الشَّاشَةِ الرَّئِيسِيَّةِ: اضْغَطْ زِرَّ الْمُشَارَكَةِ فِي الْمُتَصَفِّحِ ثُمَّ «إضافة إلى الشاشة الرئيسية». ثُمَّ افْتَحْهُ مِنْهَا مَرَّةً وَأَنْتَ مُتَّصِلٌ بِالْإِنْتَرْنِتْ لِيَكْتَمِلَ الْحِفْظُ.',
+  oth:'لِإِضَافَتِهِ تَطْبِيقًا: افْتَحْ قَائِمَةَ الْمُتَصَفِّحِ وَاخْتَرْ «تثبيت التطبيق» أَوْ «إضافة إلى الشاشة الرئيسية». وَمِنْ دُونِ ذَلِكَ تَعْمَلُ هَذِهِ الصَّفْحَةُ دُونَ إِنْتَرْنِتْ فِي هَذَا الْمُتَصَفِّحِ.'}};
 const draw=()=>{
  const el=document.getElementById('inst');if(!el)return;el.hidden=!can;if(!can)return;
  const a=ar(),w=W[a?'ar':'en'],l=a?' lang="ar"':'',done=state==='ok';
